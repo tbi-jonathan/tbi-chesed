@@ -86,7 +86,7 @@ describe("starting a journey", () => {
     expect(audit.detail).toEqual({ careItemId: item.id, templateKey: "bereavement_year", count: 13 });
   });
 
-  it("only the ticked steps are made; with no lead chosen the Mitzvah Corps steps go to the owner, marked for Mitzvah Corps", async () => {
+  it("only the ticked steps are made; with no lead chosen the Care Team steps go to the owner, marked for the Care Team", async () => {
     const { db, t, item } = await setup();
     const preview = await previewJourney(db, t.clergy, { templateKey: "new_baby", anchorDate: "2026-11-25" }, "2026-11-25");
     expect(preview.steps.map((s) => s.stepId)).toEqual(["mazal_tov_call", "meals_for_parents", "ask_naming_bris", "check_in_month_3"]);
@@ -178,7 +178,7 @@ describe("standing check-ins", () => {
   });
 });
 
-describe("Mitzvah Corps leads", () => {
+describe("Care Team Leaders", () => {
   async function withLeadSteps() {
     const s = await setup();
     const { journeyId } = await startJourney(s.db, s.t.clergy, s.item.id, { templateKey: "bereavement_year", anchorDate: DEATH }, NOW);
@@ -221,7 +221,7 @@ describe("Mitzvah Corps leads", () => {
     expect(await listContactEntries(db, t.clergy, {})).toEqual([]);
   });
 
-  it("on a restricted item no lead step is made at all: they go to the owner, marked for Mitzvah Corps, and no lead can see or infer them", async () => {
+  it("on a restricted item no lead step is made at all: they go to the owner, marked for the Care Team, and no lead can see or infer them", async () => {
     const { db, t, lead } = await setup();
     const restricted = await createCareItem(db, t.clergy, { sfContactId: CONTACT2, displayName: "Sam Cohen", category: "bereavement", restricted: true });
     await expect(startJourney(db, t.clergy, restricted.id, { templateKey: "bereavement_year", anchorDate: DEATH, leadUserId: lead.id }, NOW)).resolves.toBeTruthy();
@@ -349,7 +349,7 @@ describe("review round", () => {
     expect(due.due.some((f) => f.journeyId === journeyId)).toBe(true);
   });
 
-  it("restricting an item hands a lead's open steps to its owner, still for Mitzvah Corps", async () => {
+  it("restricting an item hands a lead's open steps to its owner, still for the Care Team", async () => {
     const { db, t, lead, item } = await setup();
     const { journeyId } = await startJourney(db, t.clergy, item.id, { templateKey: "bereavement_year", anchorDate: DEATH }, NOW);
     await updateCareItem(db, t.clergy, item.id, { restricted: true });

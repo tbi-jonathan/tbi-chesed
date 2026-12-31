@@ -68,7 +68,7 @@ describe("a person's page, for clergy", () => {
     as(t.clergy);
     const before = await ruthPage();
     expect(before).toContain('data-testid="referral-add"');
-    expect(before).toContain("Refer to Mitzvah Corps");
+    expect(before).toContain("Refer to the Care Team");
     expect(before).toContain("Tell her what she needs to know. You decide how much.");
     expect(before).not.toContain("Do not say why");
     expect(before).toContain(REFER_HELP);
@@ -78,7 +78,7 @@ describe("a person's page, for clergy", () => {
     expect(block).toContain(`name="sfContactId" value="${CONTACT}"`);
     for (const absent of ['name="displayName"', 'name="careItemId"', "Ruth"]) expect(block).not.toContain(absent);
 
-    expect(await referRuth()).toEqual({ status: "ok", message: "Sent to Mitzvah Corps." });
+    expect(await referRuth()).toEqual({ status: "ok", message: "Sent to the Care Team." });
     expect(await onlyReferral()).toMatchObject({ sfContactId: CONTACT, displayName: "Ruth Cohen", kind: "soup", consent: "yes", contactLine: CONTACT_LINE, mayShareAddress: true, referredBy: t.clergy.id });
     const after = await ruthPage();
     expect(after).toContain('data-testid="referral-open"');
@@ -202,7 +202,7 @@ describe("the coordinator home", () => {
     as(t.carer);
     await createCareItem(db, t.clergy, { sfContactId: CONTACT, sfAccountId: ACCOUNT, displayName: "Ruth Cohen", category: "other", visibility: "caregivers", ownerUserId: t.carer.id });
     const page = await ruthPage().catch(() => "");
-    for (const leak of ["Refer to Mitzvah Corps", "referral-open", "Referred on"]) expect(page).not.toContain(leak);
+    for (const leak of ["Refer to the Care Team", "referral-open", "Referred on"]) expect(page).not.toContain(leak);
   });
 });
 
@@ -212,7 +212,7 @@ describe("settings", () => {
     const { runDailyJob, DAILY_TASKS } = await import("@/server/daily/run");
     await runDailyJob({ db, now: NOW, owners: new Set(["owner@example.test"]), origin: null }, DAILY_TASKS.filter((x) => x.key !== "helper_reminders"));
     const out = await html(AdminPage());
-    expect(out).toContain("Mitzvah Corps referrals nobody took, withdrawn");
+    expect(out).toContain("Care Team referrals nobody took, withdrawn");
     expect(out).toContain("Mitzvah Meals clean-up: notes and old links");
     expect(out).not.toMatch(/Old notes deleted|Old agenda entries|referrals clean-up|note_retention|corps_referral_purge|agenda deleted|Thank-you details cleared|visiting list entries deleted|clergy_upkeep|visiting_purge/i);
   });

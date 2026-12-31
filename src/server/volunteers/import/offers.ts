@@ -40,7 +40,7 @@ export const FORM_OFFERS: readonly OfferRule[] = [
   { needle: "walk dog", canDo: "pet_care", label: "Walk dog", keep: true },
   { needle: "grocery shop", canDo: "errands", label: "Grocery shop or errands" },
   { needle: "set up shiva", canDo: "shiva_help", label: "Set up shiva or receive deliveries" },
-  { needle: "drive a member", canDo: "rides", label: "Drive to an appointment or CRC" },
+  { needle: "drive a member", canDo: "rides", label: "Drive to an appointment or TBI" },
   { needle: "make supportive", canDo: "calls", label: "Supportive phone calls" },
   { needle: "provide tech", canDo: "tech_help", label: "Tech support" },
   { needle: "other caring", canDo: "other", label: "Other caring tasks" },

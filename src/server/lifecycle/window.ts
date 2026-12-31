@@ -1,8 +1,8 @@
 /**
- * Calendar days for the congregation (America/Chicago). Dates are YYYY-MM-DD
+ * Calendar days for the congregation (America/Los_Angeles). Dates are YYYY-MM-DD
  * strings; arithmetic is on noon-UTC instants so daylight saving never moves a day.
  */
-export const CONGREGATION_TZ = "America/Chicago";
+export const CONGREGATION_TZ = "America/Los_Angeles";
 export const HOUR_MS = 3_600_000;
 export const DAY_MS = 24 * HOUR_MS;
 
@@ -10,7 +10,7 @@ export type DayEntry = { dateKey: string; year: number; month: number; day: numb
 
 const DATE = /^(\d{4})-(\d{2})-(\d{2})/;
 
-/** Today's date in Chicago for the given instant. */
+/** Today's date in Pacific Time for the given instant. */
 export function chicagoToday(now: Date): string {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: CONGREGATION_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
   const get = (t: string) => parts.find((p) => p.type === t)!.value;

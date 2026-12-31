@@ -24,7 +24,7 @@ import { holdersOf } from "@/components/holders";
 
 export const dynamic = "force-dynamic";
 // Numbers in a suggestion are the sender's words, never something to ring: iOS must not turn them into links.
-export const metadata = { title: "Inbox · CRC Care", formatDetection: { telephone: false } };
+export const metadata = { title: "Inbox · Chesed", formatDetection: { telephone: false } };
 
 /** Proposals matched to people when the list is drawn, newest first; the rest wait to be opened. */
 const MATCH_LIST_LIMIT = 15;

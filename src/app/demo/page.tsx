@@ -16,7 +16,7 @@ import { chicagoToday } from "@/server/lifecycle/window";
 import { DEMO_GATE_COOKIE, demoGateOpen } from "@/server/demo/gate";
 import { enterDemo, startDemoOver, unlockDemo } from "./actions";
 
-export const metadata = { title: "Beit Dugma Care · a demo" };
+export const metadata = { title: "Chesed — TBI Demo" };
 export const dynamic = "force-dynamic";
 
 const TRY = [
@@ -33,7 +33,7 @@ const TRY = [
     "As Rabbi Feld, find Aaron Goldberg. You see that he is in Rabbi Adler's care, and nothing more.",
   ],
   [
-    "Refer someone to Mitzvah Corps",
+    "Refer someone to the Care Team",
     "As a rabbi, open Bella Mendel. Then switch to Ellen and see exactly what she was told: what help is needed, never why.",
   ],
 ] as const;
@@ -218,7 +218,7 @@ export default async function DemoPage({
                     href="/join"
                     className="inline-flex min-h-11 items-center font-medium text-action underline underline-offset-4 hover:text-action-strong"
                   >
-                    Join Mitzvah Corps
+                    Join the Care Team
                   </a>
                 </li>
               </ul>

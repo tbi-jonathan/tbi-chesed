@@ -8,6 +8,7 @@ beforeEach(() => {
   markInsideTest(true);
   vi.stubEnv("RESEND_API_KEY", "");
   vi.stubEnv("CARE_EMAIL", "");
+  vi.stubEnv("CARE_REPLY_TO", "");
   vi.stubEnv("VERCEL_ENV", "");
   vi.stubGlobal("fetch", () => {
     throw new Error("network is not allowed in tests");

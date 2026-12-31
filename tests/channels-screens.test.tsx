@@ -52,7 +52,7 @@ describe("the public form page", () => {
   it("renders for nobody signed in: congregation at the head, no shell or nav, a signed stamp, a honeypot, never indexed", async () => {
     state.viewer = { kind: "signed-out" };
     const out = await html(TellPage());
-    expect(out).toContain("Central Reform Congregation");
+    expect(out).toContain("Temple Beth Israel");
     expect(out).toContain('data-testid="tell-form"');
     expect(out).toMatch(/name="stamp" value="\d+\.[\w-]+"/);
     expect(out).toContain('name="website"');

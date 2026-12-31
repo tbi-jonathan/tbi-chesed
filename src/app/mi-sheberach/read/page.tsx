@@ -11,7 +11,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Read aloud · CRC Care" };
+export const metadata = { title: "Read aloud · Chesed" };
 
 const HEBREW = /\p{Script=Hebrew}/u;
 

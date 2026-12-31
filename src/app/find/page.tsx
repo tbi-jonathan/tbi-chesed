@@ -10,7 +10,7 @@ import { actorOrRedirect } from "@/server/auth/page-actor";
 import { getViewer } from "@/server/auth/session";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Find a person · CRC Care" };
+export const metadata = { title: "Find a person · Chesed" };
 
 /** The search itself runs as a server action (see FindForm), so no name is ever in this page's URL. The second mode, "In notes", works the same way. */
 export default async function FindPage({ searchParams }: { searchParams: Promise<{ for?: string; mode?: string }> }) {

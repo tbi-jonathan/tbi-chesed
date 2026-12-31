@@ -27,7 +27,7 @@ export type TodayCare = {
 
 export async function getTodayCare(db: Db, actor: Actor, today: unknown): Promise<TodayCare> {
   const day = dateField(today, "today");
-  // A Mitzvah Corps lead's steps are listed through listLeadSteps, in their narrow shape: never as follow-up rows that carry a care item id.
+  // A Care Team Leader's steps are listed through listLeadSteps, in their narrow shape: never as follow-up rows that carry a care item id.
   if (!isCareTeam(actor)) return { due: [], attention: [], doneToday: 0 };
   // Reads are audited below, after the rows are narrowed to what the screen shows.
   const [open, items] = await Promise.all([listFollowUps(db, actor, { open: true, audit: false }), listCareItems(db, actor, { status: "active", today: day, audit: false })]);
@@ -38,7 +38,7 @@ export async function getTodayCare(db: Db, actor: Actor, today: unknown): Promis
   const [{ n: doneToday }] = await db
     .select({ n: count() })
     .from(followUps)
-    .where(and(eq(followUps.ownerUserId, actor.id), sql`(${followUps.doneAt} at time zone 'America/Chicago')::date = ${day}::date`));
+    .where(and(eq(followUps.ownerUserId, actor.id), sql`(${followUps.doneAt} at time zone 'America/Los_Angeles')::date = ${day}::date`));
   return { due, attention, doneToday };
 }
 

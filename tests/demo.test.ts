@@ -29,7 +29,7 @@ import { listRoster } from "@/server/volunteers/roster";
 import { listVisiting } from "@/server/volunteers/visiting";
 import { addActor, testDb } from "./support/db";
 
-// A Wednesday at noon in St. Louis.
+// A Wednesday at morning in Pacific Time.
 const NOW = new Date("2026-12-02T18:00:00Z");
 const TODAY = "2026-12-02";
 const sf = demoSalesforce(() => NOW);
@@ -60,7 +60,7 @@ describe("the invented congregation answers the app's own Salesforce queries", (
 
   it("finds people by name, pages the search, and never answers a write", async () => {
     expect((await findPeople({ sf: () => sf }, clergy, "rosen")).map((p) => p.name)).toEqual(["Harold Rosen", "Judith Rosen"]);
-    expect((await findPeople({ sf: () => sf }, clergy, "ruth fried"))[0]).toMatchObject({ contactId: contactId(11), household: "Ruth Friedman", place: "Riverton, MO" });
+    expect((await findPeople({ sf: () => sf }, clergy, "ruth fried"))[0]).toMatchObject({ contactId: contactId(11), household: "Ruth Friedman", place: "Riverton, CA" });
     expect(await findPeople({ sf: () => sf }, clergy, "nobody")).toEqual([]);
     const lead: Actor = { ...clergy, role: "lead" };
     expect((await searchHouseholdNames({ sf: () => sf }, lead, "levy")).map((p) => p.name).sort()).toEqual(["Ben Levy", "Noa Levy", "Talia Levy"]);
@@ -121,7 +121,7 @@ describe("the starting story", () => {
     const page = await getPersonPage({ db, sf: () => sf, now: NOW }, rabbi, contactId(1));
     expect(page.person?.name).toBe("Harold Rosen");
 
-    // The Mitzvah Corps lead: tasks, the sheet, the roster, the referral, the visiting list, the meal page. Never a care item.
+    // The Care Team Leader: tasks, the sheet, the roster, the referral, the visiting list, the meal page. Never a care item.
     const board = await listVolunteerTasks(db, lead, NOW);
     expect(board.tasks.length).toBe(3);
     expect(board.sheets.length).toBe(1);
@@ -168,7 +168,7 @@ describe("the fences", () => {
   });
 
   it("a demo build sends no email and calls no model, whatever else is configured", () => {
-    const env = { NEXT_PUBLIC_CARE_DEMO: "on", RESEND_API_KEY: "k", CARE_EMAIL: "on", CARE_AI_SORTING: "on", VERCEL_ENV: "production", ANTHROPIC_API_KEY: "k" };
+    const env = { NEXT_PUBLIC_CARE_DEMO: "on", RESEND_API_KEY: "k", CARE_REPLY_TO: "care@example.test", CARE_EMAIL: "on", CARE_AI_SORTING: "on", VERCEL_ENV: "production", ANTHROPIC_API_KEY: "k" };
     expect(emailStatus(env).configured).toBe(false);
     expect(aiSortingEnabled(env)).toBe(false);
     expect(emailStatus({ ...env, NEXT_PUBLIC_CARE_DEMO: "" }).configured).toBe(true);

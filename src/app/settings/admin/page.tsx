@@ -34,7 +34,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { logFailure } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Admin · CRC Care" };
+export const metadata = { title: "Admin · Chesed" };
 
 const TASK_LABEL: Record<string, string> = {
   meal_purge: "Mitzvah Meals clean-up: notes and old links",
@@ -48,7 +48,7 @@ const TASK_LABEL: Record<string, string> = {
   push_upkeep: "Phone notifications clean-up",
   cover_notice: "Cover notices",
   roster_upkeep: "Roster clean-up",
-  corps_referral_lapse: "Mitzvah Corps referrals nobody took, withdrawn",
+  corps_referral_lapse: "Care Team referrals nobody took, withdrawn",
   helper_reminders: "Day-before reminders",
 };
 
@@ -60,7 +60,7 @@ const countsLine = (counts: Record<string, number> | null) =>
         .join(" · ")
     : "Done";
 
-const instantDateTime = (d: Date) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" }).format(d);
+const instantDateTime = (d: Date) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }).format(d);
 
 /** Who has anything on the Admin page. Each section keeps its own rule; this only decides whether the page and its links exist for the person. */
 export default async function AdminPage() {

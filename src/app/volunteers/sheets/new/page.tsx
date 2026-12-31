@@ -9,7 +9,7 @@ import { getDb } from "@/server/db/client";
 import { chicagoToday } from "@/server/lifecycle/window";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Post a shiva sheet · CRC Care" };
+export const metadata = { title: "Post a shiva sheet · Chesed" };
 
 export default async function NewShivaSheetPage({ searchParams }: { searchParams: Promise<{ careItem?: string }> }) {
   const actor = actorOrRedirect(await getViewer(), { reporter: true });

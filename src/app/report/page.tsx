@@ -22,17 +22,17 @@ import { LoadNotice } from "@/components/load-notice";
 import { logFailure, soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Report a need · CRC Care" };
+export const metadata = { title: "Report a need · Chesed" };
 
 /**
- * Report a need: the landing page of staff, the Mitzvah Corps lead and senior staff, and a
+ * Report a need: the landing page of staff, the Care Team Leader and senior staff, and a
  * page any caregiver can open. One box and a list of one's own reports with a date and a
  * status, never what was written or what became of it beyond who picked it up.
  */
 export default async function ReportPage() {
   const actor = actorOrRedirect(await getViewer(), { reporter: true });
   const reports: MyReport[] | null = await soft("Report: list unavailable", null, () => listMyReports(getDb(), actor));
-  // A Mitzvah Corps lead lands here: their morning and their own journey steps come first.
+  // A Care Team Leader lands here: their morning and their own journey steps come first.
   const lead = actor.role === "lead";
   const today = chicagoToday(new Date());
   let steps: LeadStep[] | null = [];
@@ -53,7 +53,7 @@ export default async function ReportPage() {
       {morning ? <MorningStrip summary={morning} followUpsHref="#mitzvah-corps" stepsHref="#mitzvah-corps" /> : null}
       {lead ? (
         <div id="mitzvah-corps" className="mb-8 scroll-mt-20">
-          <Section title="For you from Mitzvah Corps">
+          <Section title="For you from the Care Team">
             {steps === null ? <LoadNotice what="Your steps" className="mt-2" /> : <LeadSteps steps={steps} today={today} />}
           </Section>
         </div>

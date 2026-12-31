@@ -13,7 +13,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Clergy agenda, to print · CRC Care" };
+export const metadata = { title: "Clergy agenda, to print · Chesed" };
 
 /** The agenda for the meeting, on paper: what is to be discussed, with a line to write the outcome. Read through the same visibility as the screen. */
 export default async function AgendaPrintPage() {

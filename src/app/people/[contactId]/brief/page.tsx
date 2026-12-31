@@ -13,7 +13,7 @@ import { getSalesforce } from "@/server/salesforce";
 import { logFailure } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Brief · CRC Care" };
+export const metadata = { title: "Brief · Chesed" };
 
 /** A one-page brief for clergy: computed from the person page and the lines on it, no model, and printable. */
 export default async function BriefRoute({ params }: { params: Promise<{ contactId: string }> }) {

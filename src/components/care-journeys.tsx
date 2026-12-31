@@ -10,7 +10,7 @@ import { btnLaptopNatural, btnPrimary, rubric } from "./ui";
 
 /**
  * The journeys running on one care item: the name, the next step and its day, what a
- * Mitzvah Corps lead reported back, and End. Ending removes the steps still to do and keeps
+ * Care Team Leader reported back, and End. Ending removes the steps still to do and keeps
  * the done ones, so it asks first.
  */
 export function ItemJourneys({ journeys, manage }: { journeys: JourneyView[]; manage: boolean }) {
@@ -48,7 +48,7 @@ export function ItemJourneys({ journeys, manage }: { journeys: JourneyView[]; ma
         <ul className="mt-2 flex flex-col gap-1" data-testid="lead-reports">
           {reports.map((r) => (
             <li key={r.id} className="text-sm">
-              <span className="font-semibold">Mitzvah Corps, {r.title.toLowerCase()}:</span> {r.outcomeNote}
+              <span className="font-semibold">Care Team, {r.title.toLowerCase()}:</span> {r.outcomeNote}
             </li>
           ))}
         </ul>

@@ -14,7 +14,7 @@ import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
 // Numbers in the words are the sender's, never something to ring: iOS must not turn them into links.
-export const metadata = { title: `${CLOSED_WORDS.title} · CRC Care`, formatDetection: { telephone: false } };
+export const metadata = { title: `${CLOSED_WORDS.title} · Chesed`, formatDetection: { telephone: false } };
 
 /** "Closed without action": dismissed reports and their words, for the clergy who may read them, newest closed first, 25 at a time. */
 export default async function ClosedReportsPage({ searchParams }: { searchParams: Promise<{ before?: string }> }) {

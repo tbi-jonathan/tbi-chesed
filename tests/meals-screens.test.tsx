@@ -63,7 +63,7 @@ describe("the public page", () => {
     await signUpForMeal(db, page.publicToken, page.slots[1].id, helper({ lastName: "Levy" }), meta(), NOW);
     const out = await publicPage(page.publicToken);
     expect(out).toContain("Mitzvah Meals for the Cohen family");
-    expect(out).toContain("Central Reform Congregation");
+    expect(out).toContain("Temple Beth Israel");
     expect(out.match(/data-testid="night-open"/g)).toHaveLength(2);
     expect(out.match(/data-testid="night-taken"/g)).toHaveLength(1);
     // The taken night shows a first name and a dish, and the Hebrew date faces each date.
@@ -113,14 +113,14 @@ describe("the public page", () => {
 
   it("its link preview carries the title only: no description, no image, not indexed", async () => {
     const m = await generateMetadata({ params: p({ token: page.publicToken }) });
-    expect(m.title).toBe("Mitzvah Meals for the Cohen family · Central Reform Congregation");
+    expect(m.title).toBe("Mitzvah Meals for the Cohen family · Temple Beth Israel");
     expect(m.description).toBeNull();
     expect(m.robots).toMatchObject({ index: false, follow: false });
     expect(m.referrer).toBe("no-referrer");
     expect(m.openGraph).toMatchObject({ title: m.title });
     expect(m.openGraph).not.toHaveProperty("images");
     expect(words(m)).not.toMatch(/Peanuts|Maple|illness/);
-    expect((await generateMetadata({ params: p({ token: "nonsense" }) })).title).toBe("Mitzvah Meals · Central Reform Congregation");
+    expect((await generateMetadata({ params: p({ token: "nonsense" }) })).title).toBe("Mitzvah Meals · Temple Beth Israel");
   });
 });
 

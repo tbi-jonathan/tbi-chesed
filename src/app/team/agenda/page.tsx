@@ -17,7 +17,7 @@ import { soft } from "@/server/soft";
 import { holdersOf } from "@/components/holders";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Clergy agenda · CRC Care" };
+export const metadata = { title: "Clergy agenda · Chesed" };
 
 export default async function AgendaPage() {
   const actor = actorOrRedirect(await getViewer());

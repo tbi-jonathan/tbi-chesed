@@ -18,7 +18,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Mi Sheberach · CRC Care" };
+export const metadata = { title: "Mi Sheberach · Chesed" };
 
 export default async function MiSheberachPage() {
   const actor = actorOrRedirect(await getViewer(), { reporter: true });

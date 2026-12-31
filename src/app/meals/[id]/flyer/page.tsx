@@ -11,7 +11,7 @@ import { getMealPageForOrganiser } from "@/server/meals/pages";
 import { appOriginOrNull } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Flyer · CRC Care" };
+export const metadata = { title: "Flyer · Chesed" };
 
 /**
  * A page to print: the family's name, a plain invitation, a QR code and the link in

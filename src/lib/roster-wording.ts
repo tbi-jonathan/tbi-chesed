@@ -1,21 +1,21 @@
-/** Every word of the Mitzvah Corps roster, the join form and the coordinator home, in one place so the wording can be read and changed together. */
+/** Every word of the Care Team roster, the join form and the coordinator home, in one place so the wording can be read and changed together. */
 import { APP_NAME, CONGREGATION_NAME } from "./brand";
 import type { CanDo, HowOften, PreferContact } from "@/lib/can-do";
 
-export const JOIN_NAME = "Join Mitzvah Corps";
+export const JOIN_NAME = "Join the Care Team";
 export const JOIN_PATH = "/join";
-export const JOIN_INTRO = `Mitzvah Corps is the group of people at ${CONGREGATION_NAME} who help when someone needs a hand: a visit, a call, a meal, a ride. Tell us how you would like to help.`;
-export const JOIN_SIGN_LINE = "Would you like to help when someone in our community needs a hand? Scan the code or visit the link to join Mitzvah Corps.";
+export const JOIN_INTRO = `The Care Team is the group of people at ${CONGREGATION_NAME} who help when someone needs a hand: a visit, a call, a meal, a ride. Tell us how you would like to help.`;
+export const JOIN_SIGN_LINE = "Would you like to help when someone in our community needs a hand? Scan the code or visit the link to join the Care Team.";
 export const JOIN_LABELS = {
   firstName: "First name",
   lastName: "Last name",
   contact: "Email or mobile number",
   canDo: "What would you like to help with?",
   availability: "When are you usually free? (optional)",
-  consent: "Mitzvah Corps coordinators and clergy will see this and may contact you about ways to help.",
+  consent: "Care Team coordinators and clergy will see this and may contact you about ways to help.",
 } as const;
 export const JOIN_AVAILABILITY_HINT = "For example: weekday mornings, or most Sundays.";
-export const JOIN_SUBMIT = "Join Mitzvah Corps";
+export const JOIN_SUBMIT = "Join the Care Team";
 export const JOIN_SENDING = "Sending";
 export const JOIN_THANKS_HEADING = "Thank you";
 export const JOIN_THANKS = "Thank you for offering to help. A coordinator may be in touch when there is something that fits. You can say stop at any time.";
@@ -30,7 +30,7 @@ export const JOIN_REFUSED = {
 export type JoinReason = keyof typeof JOIN_REFUSED;
 
 export const STOP_HEADING = "Stop asking me";
-export const STOP_EXPLAIN = "If you stop, Mitzvah Corps will not ask you to help again. The congregation keeps your contact details. Thank you for all you have done.";
+export const STOP_EXPLAIN = "If you stop, the Care Team will not ask you to help again. The congregation keeps your contact details. Thank you for all you have done.";
 export const STOP_BUTTON = "Yes, stop asking me";
 export const STOP_DONE_HEADING = "You are off the list";
 export const STOP_DONE = "We will not ask you again. Thank you for the help you gave, and for being willing.";
@@ -77,15 +77,15 @@ export const ROSTER_HINTS = {
 } as const;
 export const SOURCE_LABEL = { form: "Joined by the form", coordinator: "Added by a coordinator", ask_again: "Said \"ask me again\"", import: "From the old spreadsheet" } as const;
 export const IMPORTED_MARK = "Imported, not yet asked";
-export const IMPORTED_NOTE = "CRC Care sends them no email until this is turned on. Phone them first.";
+export const IMPORTED_NOTE = "Chesed sends them no email until this is turned on. Phone them first.";
 export const importedFromWords = (tabs: string[]) => `On the old sheet: ${tabs.join(", ")}`;
 export const IMPORTED_HISTORY_LABEL = "Helped before (lead and clergy only)";
 export const IMPORTED_OFFERS_LABEL = "Also offered";
 export const IMPORTED_NOTES_LABEL = "Old sheet notes";
 export const NOT_VOLUNTEERED_WORDS = "From: IL members, has not volunteered";
 export const NOT_VOLUNTEERED_NOTE = "Shown so you can phone them. They are not asked about tasks.";
-export const RELEASE_TITLE = "Email for people from the old Mitzvah Corps sheet";
-export const RELEASE_EXPLAIN = "People brought in from the old spreadsheet get no email from CRC Care until you turn it on, for all of them at once. Their first email will say what this is and how to stop. Nothing is sent when you press this.";
+export const RELEASE_TITLE = "Email for people from the old Care Team sheet";
+export const RELEASE_EXPLAIN = "People brought in from the old spreadsheet get no email from Chesed until you turn it on, for all of them at once. Their first email will say what this is and how to stop. Nothing is sent when you press this.";
 export const releaseConfirmWords = (n: number) =>
   `This turns email on for ${n === 1 ? "1 person" : `${n} people`} from the old sheet who have an email address. It leaves out anyone who left or asked to stop, and anyone from IL members who has not volunteered. It does not record that they agreed. It cannot be undone here.`;
 export const RELEASE_NONE = "Nobody from the old sheet is waiting for email to be turned on.";
@@ -118,7 +118,7 @@ export const askedWords = (when: string | null) => (when ? `Asked ${when}` : "No
 export const HOME_SECTIONS = { asked: "Asked for help", needs: "Needs someone", steps: "My steps", meals: "Meals", changes: "Changed since yesterday", week: "This week" } as const;
 export const HOME_EMPTY = {
   needs: "Nothing is waiting for someone right now.",
-  steps: "No Mitzvah Corps steps are waiting for you.",
+  steps: "No Care Team steps are waiting for you.",
   meals: "No open nights in the next seven days.",
   changes: "Nothing has changed in the last two days.",
   week: "Nothing is filled yet this week.",
@@ -134,7 +134,7 @@ export const CHANGE_WORDS = {
   meal_cancelled: (who: string, what: string) => `${who} cancelled a meal for ${what}`,
 } as const;
 
-export const CORPS_NOTE_LABEL = "For Mitzvah Corps";
+export const CORPS_NOTE_LABEL = "For the Care Team";
 export const CORPS_NOTE_HINT = "Logistics only. Nothing medical or private: the coordinator and volunteers may see this.";
 export const CORPS_NOTE_SHOWN = "From the clergy";
 

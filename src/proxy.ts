@@ -8,7 +8,7 @@ const DEMO_ABSENT = /^\/(?:api\/(?:auth|mcp|capture)|oauth|\.well-known)(?:\/|$)
 
 /** A per-request nonce and the strict CSP that carries it (see src/server/security/csp.ts). */
 export function proxy(request: NextRequest) {
-  // The old address goes to the congregation's own (sign-in, connector and schedule paths stay put).
+  // No old address is configured for TBI; redirects stay off until a custom domain is approved.
   const moved = oldHostRedirect(request.headers.get("host"), request.nextUrl.pathname, request.nextUrl.search);
   if (moved) return NextResponse.redirect(moved, 308);
   // The demo build has no sign-in and no connector: those addresses do not exist there.

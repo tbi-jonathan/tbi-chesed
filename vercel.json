@@ -4,7 +4,7 @@
   "schedules": {
     "daily": {
       "schedule": "0 6 * * *",
-      "timezone": "America/Chicago",
+      "timezone": "America/Los_Angeles",
       "path": "/api/cron/daily",
       "requestMethod": "POST"
     }

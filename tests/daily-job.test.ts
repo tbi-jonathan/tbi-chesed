@@ -388,9 +388,9 @@ describe("review round: retention edges and a failing recorder", () => {
     const a = await createCareItem(db, t.clergy, { sfContactId: CONTACT, displayName: "Ruth", category: "illness", summary: NOTE });
     const b = await createCareItem(db, t.clergy, { sfContactId: CONTACT2, displayName: "Sam", category: "illness", summary: NOTE });
     const c = await createCareItem(db, t.clergy, { sfContactId: CONTACT, displayName: "Ruth", category: "illness", summary: NOTE });
-    await closeAt(db, a.id, new Date("2025-03-01T06:00:00Z"));
-    await closeAt(db, b.id, new Date("2025-02-28T06:00:00Z"));
-    await closeAt(db, c.id, new Date("2024-02-29T06:00:00Z"));
+    await closeAt(db, a.id, new Date("2025-03-01T08:00:00Z"));
+    await closeAt(db, b.id, new Date("2025-02-28T08:00:00Z"));
+    await closeAt(db, c.id, new Date("2024-02-29T08:00:00Z"));
     for (const at of ["2027-02-28T12:00:00Z", "2027-03-01T12:00:00Z", "2028-02-29T12:00:00Z", "2028-03-01T12:00:00Z"]) await run(db, new Date(at));
     expect((await db.select().from(careItems)).map((i) => i.summary)).toEqual([NOTE, NOTE, NOTE]);
   });

@@ -6,10 +6,10 @@ import { frankRuhl, publicSans } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CRC Care",
-  description: "Pastoral care for the clergy of Central Reform Congregation",
+  title: "Chesed",
+  description: "Pastoral care for the clergy of Temple Beth Israel",
   robots: { index: false, follow: false },
-  appleWebApp: { capable: true, title: "CRC Care", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Chesed", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

@@ -3,9 +3,9 @@ import { GROUND, SHELL } from "@/lib/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CRC Care",
-    short_name: "CRC Care",
-    description: "Pastoral care for the clergy of Central Reform Congregation",
+    name: "Chesed",
+    short_name: "Chesed",
+    description: "Pastoral care for the clergy of Temple Beth Israel",
     start_url: "/",
     scope: "/",
     display: "standalone",

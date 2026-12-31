@@ -96,7 +96,7 @@ export async function listFollowUps(
     .where(and(...where))
     .orderBy(asc(followUps.dueDate), asc(followUps.createdAt));
   if (filter.audit !== false) await auditFollowUpReads(db, actor, rows);
-  // A lead gets their own Mitzvah Corps steps here, never which care item made them.
+  // A lead gets their own Care Team steps here, never which care item made them.
   return isCareTeam(actor) ? rows : rows.map((r) => ({ ...r, careItemId: null, journeyId: null }));
 }
 
@@ -116,7 +116,7 @@ export async function updateFollowUp(db: Db, actor: Actor, id: unknown, patch: {
     const owner = uuidField(patch.ownerUserId, "ownerUserId");
     if (owner !== row.ownerUserId) {
       if (!canReassignFollowUp(actor)) deny();
-      // A Mitzvah Corps step may also go to an active lead, never on a restricted item.
+      // A Care Team step may also go to an active lead, never on a restricted item.
       if (!(row.forLead && careItem && (await isLeadFor(db, owner, careItem)))) await assertCanHoldWorkOn(db, owner, careItem);
       set.ownerUserId = owner;
     }
@@ -173,10 +173,10 @@ async function isLeadFor(db: Db, userId: string, item: CareItem): Promise<boolea
   return !!user && canHoldLeadStep(user, item);
 }
 
-/** What a Mitzvah Corps lead sees of a step assigned to them: the person, the step, its date and its logistics. Nothing of the care item. */
-export type LeadStep = { id: string; person: string; title: string; dueDate: string; done: boolean; outcomeNote: string | null; mealsHref: string | null; /** The clergy's logistics-only line for Mitzvah Corps, or null. Never from a restricted item. */ corpsNote: string | null };
+/** What a Care Team Leader sees of a step assigned to them: the person, the step, its date and its logistics. Nothing of the care item. */
+export type LeadStep = { id: string; person: string; title: string; dueDate: string; done: boolean; outcomeNote: string | null; mealsHref: string | null; /** The clergy's logistics-only line for the Care Team, or null. Never from a restricted item. */ corpsNote: string | null };
 
-/** The lead's own Mitzvah Corps steps: those still to do, and those done in the last two weeks. Anyone else gets none. */
+/** The lead's own Care Team steps: those still to do, and those done in the last two weeks. Anyone else gets none. */
 export async function listLeadSteps(db: Db, actor: Actor, now: Date = new Date()): Promise<LeadStep[]> {
   if (actor.role !== "lead") return [];
   const since = new Date(now.getTime() - 14 * 86_400_000);

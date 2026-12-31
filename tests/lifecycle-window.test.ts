@@ -3,22 +3,22 @@ import { defaultDraft, normalizePhone, smsHref, textableNumber } from "@/server/
 import type { Occasion } from "@/server/lifecycle/types";
 import { addDays, chicagoToday, monthDayOrClause, roundedYears, windowDays, windowHit } from "@/server/lifecycle/window";
 
-describe("Chicago calendar day", () => {
+describe("Pacific Time calendar day", () => {
   it.each([
-    // 9:30pm Chicago on the 23rd is already the 24th in UTC.
-    ["2026-11-24T03:30:00Z", "2026-11-23"],
-    ["2026-11-24T06:00:00Z", "2026-11-24"],
-    // Summer (CDT, UTC-5): 11:59pm Chicago.
-    ["2026-07-05T04:59:00Z", "2026-07-04"],
-    ["2026-07-05T05:00:00Z", "2026-07-05"],
-    // DST starts 2026-03-08 at 2am Chicago (08:00Z); ends 2026-11-01 at 2am CDT (07:00Z).
-    ["2026-03-08T07:59:00Z", "2026-03-08"],
-    ["2026-03-08T05:59:00Z", "2026-03-07"],
-    ["2026-11-01T05:30:00Z", "2026-11-01"],
-    ["2026-11-01T04:59:00Z", "2026-10-31"],
-    // New Year's Eve in Chicago while UTC is in the new year.
-    ["2027-01-01T05:59:59Z", "2026-12-31"],
-  ])("%s is %s in Chicago", (instant, day) => {
+    // 9:30pm Pacific Time on the 23rd is already the 24th in UTC.
+    ["2026-11-24T05:30:00Z", "2026-11-23"],
+    ["2026-11-24T08:00:00Z", "2026-11-24"],
+    // Summer (PDT, UTC-7): 11:59pm Pacific Time.
+    ["2026-07-05T06:59:00Z", "2026-07-04"],
+    ["2026-07-05T07:00:00Z", "2026-07-05"],
+    // DST starts 2026-03-08 at 2am Pacific Time (10:00Z); ends 2026-11-01 at 2am PDT (09:00Z).
+    ["2026-03-08T09:59:00Z", "2026-03-08"],
+    ["2026-03-08T07:59:00Z", "2026-03-07"],
+    ["2026-11-01T07:30:00Z", "2026-11-01"],
+    ["2026-11-01T06:59:00Z", "2026-10-31"],
+    // New Year's Eve in Pacific Time while UTC is in the new year.
+    ["2027-01-01T07:59:59Z", "2026-12-31"],
+  ])("%s is %s in Pacific Time", (instant, day) => {
     expect(chicagoToday(new Date(instant))).toBe(day);
   });
 });

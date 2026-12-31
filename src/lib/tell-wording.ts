@@ -12,9 +12,9 @@ export const TELL_LABELS = {
   help: "What kind of help is this?",
 } as const;
 /** The two answers to "What kind of help is this?". */
-export const TELL_HELP_ANSWERS = { clergy: "Something the clergy should know", practical: "Practical help from Mitzvah Corps, like a meal, a ride or soup" } as const;
+export const TELL_HELP_ANSWERS = { clergy: "Something the clergy should know", practical: "Practical help from the Care Team, like a meal, a ride or soup" } as const;
 /** Under the help choice: who sees a practical request. */
-export const TELL_HELP_NOTE = "The Mitzvah Corps coordinator sees practical requests as well as the clergy. Please leave out medical details.";
+export const TELL_HELP_NOTE = "The Care Team coordinator sees practical requests as well as the clergy. Please leave out medical details.";
 /** Shown under the "May we tell them" question: what is kept of the sender. */
 export const TELL_KEEP = "If we act on your message, we keep your name and email so the rabbis can thank you and reach you again.";
 export const TELL_ANSWERS = { yes: "Yes", no: "No", not_sure: "Not sure" } as const;

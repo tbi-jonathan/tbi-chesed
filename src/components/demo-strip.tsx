@@ -13,7 +13,7 @@ import { APP_NAME } from "@/lib/brand";
 export function DemoStrip({ who }: { who: string }) {
   const path = usePathname();
   useEffect(() => {
-    document.title = document.title.replace("CRC Care", APP_NAME);
+    document.title = document.title.replace("Chesed", APP_NAME);
   }, [path]);
   return (
     <aside aria-label="Demo" className="print:hidden border-b border-rule bg-tint px-4 py-2 text-sm text-ink lg:px-8">

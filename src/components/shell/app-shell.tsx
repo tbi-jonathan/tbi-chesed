@@ -11,7 +11,7 @@ import { BottomBar } from "./bottom-bar";
 import { InboxCount } from "./inbox-count";
 import { NavDrawer, SideNav, type NavItem } from "./nav-drawer";
 
-const ROLE_LABEL: Record<Actor["role"], string> = { owner: "Owner", clergy: "Clergy", caregiver: "Caregiver", staff: "Staff", lead: "Mitzvah Corps lead", senior_staff: "Senior staff" };
+const ROLE_LABEL: Record<Actor["role"], string> = { owner: "Owner", clergy: "Clergy", caregiver: "Caregiver", staff: "Staff", lead: "Care Team Leader", senior_staff: "Senior staff" };
 
 export function navItems(actor: Actor): NavItem[] {
   // Settings is each person's own; Admin (people and roles, journeys, the daily job, the packet) shows only to those with something on it.
@@ -23,7 +23,7 @@ export function navItems(actor: Actor): NavItem[] {
   const mi = canManageMiSheberach(actor) ? [{ href: "/mi-sheberach", label: "Mi Sheberach" }] : [];
   const reports = canSeeReports(actor) ? [{ href: "/reports", label: "Numbers" }] : [];
   const roster = [...(canManageRoster(actor) ? [{ href: "/volunteers/roster", label: "Roster" }] : []), ...(canSeeVisitingList(actor) ? [{ href: "/volunteers/visiting", label: "Visiting list" }] : [])];
-  // A Mitzvah Corps lead works from Volunteers: their home, Mitzvah Meals, the roster, and Report a need.
+  // A Care Team Leader works from Volunteers: their home, Mitzvah Meals, the roster, and Report a need.
   if (actor.role === "lead") return [...volunteers, ...meals, ...roster, { href: "/report", label: "Report a need" }, ...reports, settings, ...admin];
   if (!isCareTeam(actor)) return [{ href: "/report", label: "Report a need" }, ...reports, ...meals, ...volunteers, settings, ...admin];
   // Secondary destinations sit under "More" so the list stays short on a phone.

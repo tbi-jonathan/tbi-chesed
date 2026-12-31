@@ -12,7 +12,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Mitzvah Meals · CRC Care" };
+export const metadata = { title: "Mitzvah Meals · Chesed" };
 
 const STATUS = { draft: "Draft", live: "Live", paused: "Paused", ended: "Ended" } as const;
 

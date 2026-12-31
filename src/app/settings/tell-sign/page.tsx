@@ -7,7 +7,7 @@ import { getViewer } from "@/server/auth/session";
 import { appOriginOrNull } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Sign · CRC Care" };
+export const metadata = { title: "Sign · Chesed" };
 
 /** A page to print: the congregation's name, one line, the QR code for the public form, and the link in words. Clergy and the owner only. */
 export default async function TellSignPage() {

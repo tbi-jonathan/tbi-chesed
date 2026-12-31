@@ -44,7 +44,7 @@ export function prefOf(kind: NoticeKind): PrefKind | null {
 export type NoticeTemplate = { title: string; body: (count: number) => string; path: string; ttl: number; urgency: "high" | "normal" | "low"; tag: string };
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
-export const NOTICE_TITLE = "CRC Care";
+export const NOTICE_TITLE = "Chesed";
 
 export const NOTICE_TEMPLATES: Record<NoticeKind, NoticeTemplate> = {
   urgent_inbox: { title: NOTICE_TITLE, body: () => "Something needs you today.", path: "/inbox", ttl: 4 * 3600, urgency: "high", tag: "urgent_inbox" },
@@ -56,8 +56,8 @@ export const NOTICE_TEMPLATES: Record<NoticeKind, NoticeTemplate> = {
   urgent_overnight: { title: NOTICE_TITLE, body: () => "Something needed you overnight.", path: "/inbox", ttl: 12 * 3600, urgency: "normal", tag: "urgent_inbox" },
   assigned_many: { title: NOTICE_TITLE, body: (n) => `${n} ${plural(n, "thing was", "things were")} passed to you.`, path: "/", ttl: 24 * 3600, urgency: "normal", tag: "assigned" },
   covering_tomorrow: { title: NOTICE_TITLE, body: () => "You are covering for a colleague from tomorrow.", path: "/", ttl: 24 * 3600, urgency: "normal", tag: "covering" },
-  practical_request: { title: NOTICE_TITLE, body: () => "Someone asked Mitzvah Corps for help.", path: "/volunteers", ttl: 12 * 3600, urgency: "normal", tag: "practical_request" },
-  test: { title: NOTICE_TITLE, body: () => "This is a test from CRC Care.", path: "/settings", ttl: 5 * 60, urgency: "normal", tag: "test" },
+  practical_request: { title: NOTICE_TITLE, body: () => "Someone asked the Care Team for help.", path: "/volunteers", ttl: 12 * 3600, urgency: "normal", tag: "practical_request" },
+  test: { title: NOTICE_TITLE, body: () => "This is a test from Chesed.", path: "/settings", ttl: 5 * 60, urgency: "normal", tag: "test" },
   volunteer_asks: { title: NOTICE_TITLE, body: (n) => `${n} ${plural(n, "ask", "asks")} still ${plural(n, "needs", "need")} someone.`, path: "/volunteers", ttl: 12 * 3600, urgency: "normal", tag: "volunteer" },
 };
 

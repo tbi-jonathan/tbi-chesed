@@ -1,4 +1,6 @@
-# CRC Care — product spec (v1)
+# Chesed for TBI — product spec (upstream v1 and v2)
+
+TBI branding: Temple Beth Israel (TBI), Pomona, California; Pacific Time. The volunteer group is the Care Team. Original permissions and privacy rules below are retained pending a separate TBI review. The original congregation is credited in the project README.
 
 <!-- impeccable:product-schema 1 -->
 

@@ -23,7 +23,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Roster · CRC Care" };
+export const metadata = { title: "Roster · Chesed" };
 
 type Search = { q?: string; can?: string; status?: string };
 
@@ -188,7 +188,7 @@ function PastHelpers({ helpers }: { helpers: PastHelperCandidate[] }) {
   );
 }
 
-/** The Mitzvah Corps roster: owner, clergy and the lead. Contacts show here and nowhere else (and in "copy contacts" when asking for help). No export. */
+/** The Care Team roster: owner, clergy and the lead. Contacts show here and nowhere else (and in "copy contacts" when asking for help). No export. */
 export default async function RosterPage({ searchParams }: { searchParams: Promise<Search> }) {
   const actor = actorOrRedirect(await getViewer(), { reporter: true });
   if (!canManageRoster(actor)) {

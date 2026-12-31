@@ -42,7 +42,7 @@ export type TeamRow = {
   restrictedNote: boolean;
 };
 
-export type NeedsRow = { id: string; label: string; detail: string; href: string; /** An unassigned follow-up that is for Mitzvah Corps. */ forLead?: boolean };
+export type NeedsRow = { id: string; label: string; detail: string; href: string; /** An unassigned follow-up that is for the Care Team. */ forLead?: boolean };
 
 export type TeamOverview = {
   today: string;
@@ -190,7 +190,7 @@ export async function getTeamOverview(db: Db, actor: Actor, now: Date = new Date
     unassignedFollowUps: unassigned.map((r) => ({
       id: r.id,
       label: r.name ?? "Name not recorded",
-      detail: `${r.title} · due ${r.due} · ${r.forLead ? "For Mitzvah Corps, no lead" : "No one assigned"}`,
+      detail: `${r.title} · due ${r.due} · ${r.forLead ? "For the Care Team, no lead" : "No one assigned"}`,
       href: personHref(r),
       forLead: r.forLead,
     })),

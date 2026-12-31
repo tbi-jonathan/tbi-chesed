@@ -33,7 +33,7 @@ export function NotificationsSection({ view }: { view: NotificationsView }) {
   const { publicKey, missing, devices, prefs, kinds } = view;
   return (
     <Section title="Notifications">
-      <p className="mt-2 max-w-prose text-sm text-rubric">A notification on your phone is one short sentence and sometimes a number, never a name or a note. Tap it to open CRC Care.</p>
+      <p className="mt-2 max-w-prose text-sm text-rubric">A notification on your phone is one short sentence and sometimes a number, never a name or a note. Tap it to open Chesed.</p>
       {missing ? (
         <p className="mt-2 max-w-prose text-sm text-rubric" data-testid="push-config">
           {missing.length === 0 ? "Set up: all three keys are in place." : `Not set up yet. Missing: ${missing.join(", ")}.`}
@@ -128,7 +128,7 @@ export function NotificationsSection({ view }: { view: NotificationsView }) {
                 <input type="checkbox" name="urgentIgnoresQuiet" defaultChecked={prefs.urgentIgnoresQuiet} className={`${checkBox} mt-0.5`} />
                 <span className="text-base">Let urgent Inbox items through, even in quiet hours</span>
               </label>
-              <p className="text-sm text-rubric">Times are St. Louis time. What is held comes as one notification in the morning, or not at all if it is out of date by then.</p>
+              <p className="text-sm text-rubric">Times are Pacific Time. What is held comes as one notification in the morning, or not at all if it is out of date by then.</p>
             </fieldset>
             <button type="submit" className={`${btnPrimary} ${btnLaptopNatural}`}>
               Save

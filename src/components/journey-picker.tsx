@@ -11,7 +11,7 @@ export type JourneyOption = { key: string; name: string; anchorLabel: string; se
 
 /**
  * Choose a journey and see its steps, with their dates, before anything is saved. Each step
- * can be unticked. The Mitzvah Corps steps say who will hold them. Used inside a form: the
+ * can be unticked. The Care Team steps say who will hold them. Used inside a form: the
  * start sheet on a care item, and the accept sheet in the Inbox (where "none" is allowed).
  * Fields: journeyKey, journeyAnchor, journeySecond, journeyInterval, journeyStep (each
  * ticked step), journeyLead, and journeyPreviewed once the steps are on screen.
@@ -115,7 +115,7 @@ export function JourneyPicker({ options, today, initialKey = "", initialAnchor, 
                         <span className="block text-base">{s.title}</span>
                         <span className="block text-sm text-rubric">
                           {shortDate(s.dueDate)}
-                          {s.who === "lead" ? " · Mitzvah Corps" : ""}
+                          {s.who === "lead" ? " · Care Team" : ""}
                         </span>
                       </span>
                     </label>
@@ -132,10 +132,10 @@ export function JourneyPicker({ options, today, initialKey = "", initialAnchor, 
           {preview && leadSteps ? (
             <div>
               <label htmlFor={`${idPrefix}-lead`} className={labelClass}>
-                Mitzvah Corps steps go to
+                Care Team steps go to
               </label>
               <select id={`${idPrefix}-lead`} name="journeyLead" defaultValue={preview.defaultLeadId ?? ""} key={preview.defaultLeadId ?? "none"} className={inputClass}>
-                <option value="">The care item&rsquo;s holder, marked for Mitzvah Corps</option>
+                <option value="">The care item&rsquo;s holder, marked for the Care Team</option>
                 {preview.leads.map((l) => (
                   <option key={l.id} value={l.id}>
                     {l.name}

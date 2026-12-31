@@ -17,7 +17,7 @@ export const SUMMARY_PREFS = ["email", "push", "both", "none"] as const;
 export type SummaryPref = (typeof SUMMARY_PREFS)[number];
 export type MorningSummary = { overdue: number; dueToday: number; inbox: number; newSteps: number };
 
-/** No choice made: email for clergy and Mitzvah Corps leads, nothing for everyone else. */
+/** No choice made: email for clergy and Care Team Leaders, nothing for everyone else. */
 export function defaultPref(role: Role): SummaryPref {
   return role === "owner" || role === "clergy" || role === "lead" ? "email" : "none";
 }
@@ -44,7 +44,7 @@ export function summaryMessage(s: MorningSummary, origin: string): { title: stri
     s.inbox ? plural(s.inbox, "new report in the Inbox", "new reports in the Inbox") : null,
   ].filter((p): p is string => p !== null);
   const url = `${origin}/`;
-  return { title: "CRC Care this morning", body: `${parts.join(", ")}.\nOpen CRC Care: ${url}`, url };
+  return { title: "Chesed this morning", body: `${parts.join(", ")}.\nOpen Chesed: ${url}`, url };
 }
 
 export type ChannelResult = "sent" | "not_configured" | "not_chosen";

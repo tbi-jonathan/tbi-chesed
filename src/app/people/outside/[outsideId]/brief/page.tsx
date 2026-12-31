@@ -13,7 +13,7 @@ import { getSalesforce } from "@/server/salesforce";
 import { logFailure } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Brief · CRC Care" };
+export const metadata = { title: "Brief · Chesed" };
 
 /** The same brief for someone kept only in this app. */
 export default async function OutsideBriefRoute({ params }: { params: Promise<{ outsideId: string }> }) {

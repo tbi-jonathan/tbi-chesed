@@ -94,7 +94,7 @@ describe("who is offered which switch, and the defaults", () => {
   it("clergy and owner: both Inbox kinds, passed to me, volunteer places", () => {
     for (const role of ["owner", "clergy"] as const) expect(kinds(role)).toEqual(["urgent_inbox", "new_inbox", "assigned", "coordinator"]);
   });
-  it("a lead is offered no Inbox kinds: volunteer places, and the Mitzvah Corps steps passed to them", () => {
+  it("a lead is offered no Inbox kinds: volunteer places, and the Care Team steps passed to them", () => {
     expect(kinds("lead")).toEqual(["assigned", "coordinator"]);
   });
   it("caregiver: passed to me only; staff: meal places only; senior staff: nothing", () => {

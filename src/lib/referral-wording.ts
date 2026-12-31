@@ -1,13 +1,13 @@
-/** The words of a referral to Mitzvah Corps, in one place so they can be read and changed together. No database, no server code. */
+/** The words of a referral to the Care Team, in one place so they can be read and changed together. No database, no server code. */
 export const REFERRAL_KINDS = ["call", "meal", "soup", "visit", "ride", "other", "ask"] as const;
 export type ReferralKind = (typeof REFERRAL_KINDS)[number];
 export const REFERRAL_CONSENTS = ["yes", "coordinator_asks", "rabbi_asks"] as const;
 export type ReferralConsent = (typeof REFERRAL_CONSENTS)[number];
 export const REFERRAL_LIMITS = { contactLine: 200, alreadyInvolved: 200, note: 300, outcomeLine: 200 } as const;
 
-export const REFER_LABEL = "Refer to Mitzvah Corps";
-export const REFER_SECTION = "Mitzvah Corps";
-export const REFER_INTRO = "The Mitzvah Corps coordinator sees the name and what you write here, and nothing else from the care record. The other rabbis see that this person was referred, not by whom.";
+export const REFER_LABEL = "Refer to the Care Team";
+export const REFER_SECTION = "Care Team";
+export const REFER_INTRO = "The Care Team coordinator sees the name and what you write here, and nothing else from the care record. The other rabbis see that this person was referred, not by whom.";
 /** Under the intro on the form. What to tell the coordinator is the rabbi's to decide (Daniel, 2026-11-25); the app does not police it. */
 export const REFER_HELP = "Tell her what she needs to know. You decide how much.";
 
@@ -23,14 +23,14 @@ export const REFERRAL_KIND_WORDS: Record<ReferralKind, string> = {
 
 /** The three answers on the form, as the rabbi reads them. */
 export const CONSENT_CHOICES: Record<ReferralConsent, string> = {
-  yes: "They said yes to Mitzvah Corps",
+  yes: "They said yes to the Care Team",
   coordinator_asks: "Not asked yet. The coordinator should ask them",
   rabbi_asks: "A rabbi will ask first. Do not contact them yet",
 };
 
 /** The same answers, as the coordinator reads them on a referral. */
 export const CONSENT_LINES: Record<ReferralConsent, string> = {
-  yes: "They have said yes to Mitzvah Corps.",
+  yes: "They have said yes to the Care Team.",
   coordinator_asks: "They have not been asked yet. Please ask them first.",
   rabbi_asks: "A rabbi will ask them first. Please do not contact them yet.",
 };
@@ -44,7 +44,7 @@ export const REFER_LABELS = {
   note: "Anything practical (optional)",
 } as const;
 export const REFER_PLACEHOLDERS = { contactLine: "Her mobile, afternoons", alreadyInvolved: "A rabbi has called. Family in town" } as const;
-export const REFER_SENT = "Sent to Mitzvah Corps.";
+export const REFER_SENT = "Sent to the Care Team.";
 
 export const ADDRESS_WORDS = { yes: "The address may be given to a volunteer.", no: "Please do not give out the address." } as const;
 export const SHOWN_LABELS = { contactLine: "Reach them", alreadyInvolved: "Already involved", note: "Note" } as const;

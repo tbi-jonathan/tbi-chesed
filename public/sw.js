@@ -1,16 +1,16 @@
 /*
- * CRC Care: the service worker for phone notifications, and nothing else.
+ * Chesed: the service worker for phone notifications, and nothing else.
  * No caching, no fetch handling, no offline behaviour. It holds no secret and calls no server.
  *
  * It shows a notification from the payload's KIND and COUNT only, using its own copy of the
  * sentences below (src/lib/notice.ts holds the server's; tests/push-service-worker.test.ts fails
- * if the two differ). Words in a payload are never shown. A tap focuses an open CRC Care window
+ * if the two differ). Words in a payload are never shown. A tap focuses an open Chesed window
  * or opens the link path, and only a same-origin path is ever opened.
  */
 "use strict";
 
-var TITLE = "CRC Care";
-var FALLBACK_BODY = "There is something new in CRC Care.";
+var TITLE = "Chesed";
+var FALLBACK_BODY = "There is something new in Chesed.";
 
 function plural(n, one, many) {
   return n === 1 ? one : many;
@@ -24,8 +24,8 @@ var TEMPLATES = {
   urgent_overnight: { tag: "urgent_inbox", counted: false, body: function () { return "Something needed you overnight."; } },
   assigned_many: { tag: "assigned", counted: true, body: function (n) { return n + " " + plural(n, "thing was", "things were") + " passed to you."; } },
   covering_tomorrow: { tag: "covering", counted: false, body: function () { return "You are covering for a colleague from tomorrow."; } },
-  practical_request: { tag: "practical_request", counted: false, body: function () { return "Someone asked Mitzvah Corps for help."; } },
-  test: { tag: "test", counted: false, body: function () { return "This is a test from CRC Care."; } },
+  practical_request: { tag: "practical_request", counted: false, body: function () { return "Someone asked the Care Team for help."; } },
+  test: { tag: "test", counted: false, body: function () { return "This is a test from Chesed."; } },
   assigned: { tag: "assigned", counted: false, body: function () { return "Something was passed to you."; } },
   volunteer_opened: { tag: "volunteer", counted: false, body: function () { return "A volunteer place opened up."; } },
   volunteer_asks: { tag: "volunteer", counted: true, body: function (n) { return n + " " + plural(n, "ask", "asks") + " still " + plural(n, "needs", "need") + " someone."; } }

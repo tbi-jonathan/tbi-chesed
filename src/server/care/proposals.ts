@@ -35,7 +35,7 @@ import { readingField, readProposal, storedReading, type Reading } from "./readi
 import { dateField, InvalidInput, NotFound, oneOf, optionalText, text, uuidOrNotFound } from "./validate";
 
 type Row = typeof proposals.$inferSelect;
-export type Proposal = Omit<Row, "reading"> & { reading: Reading | null; submitterName: string | null; /** A practical request the Mitzvah Corps lead took: their name. */ takenByName: string | null };
+export type Proposal = Omit<Row, "reading"> & { reading: Reading | null; submitterName: string | null; /** A practical request the Care Team Leader took: their name. */ takenByName: string | null };
 /** All a reporter sees of their own report: when, its state, and who picked it up (no name when the item is restricted). */
 export type MyReport = { id: string; createdOn: string; status: Row["status"]; pickedUpBy: string | null };
 

@@ -324,7 +324,7 @@ export const TOOLS: readonly Tool[] = [
     name: "care_start_journey",
     title: "Start a journey",
     description:
-      "Start a journey on a care item: a set of dated follow-ups. bereavement_year (anchorDate: the date of death; secondDate: the funeral, if known), illness (anchorDate: when it began; secondDate: the discharge, if known), standing (a check-in every intervalWeeks weeks, 1 to 26, default 4), new_baby (anchorDate: the birth or the simcha). Mitzvah Corps steps go to the only active lead, or to the item's owner. The same journey cannot run twice on one item. Clergy only. Tell the person which steps and dates it made.",
+      "Start a journey on a care item: a set of dated follow-ups. bereavement_year (anchorDate: the date of death; secondDate: the funeral, if known), illness (anchorDate: when it began; secondDate: the discharge, if known), standing (a check-in every intervalWeeks weeks, 1 to 26, default 4), new_baby (anchorDate: the birth or the simcha). Care Team steps go to the only active lead, or to the item's owner. The same journey cannot run twice on one item. Clergy only. Tell the person which steps and dates it made.",
     input: z.strictObject({
       careItemId,
       journey: z.enum(JOURNEY_KEYS),
@@ -485,7 +485,7 @@ export const TOOLS: readonly Tool[] = [
     name: "meals_start_page",
     title: "Start a Mitzvah Meals page",
     description:
-      "Start a draft Mitzvah Meals page: a calendar of dates on which people can sign up to bring a household a meal. For clergy, the Mitzvah Corps lead and front-office staff. It stays a draft: only in the app can the organiser record that the family has agreed, add the address and take it live. Returns the link to finish it there. Never put the reason for the meals in the title or note; both are public.",
+      "Start a draft Mitzvah Meals page: a calendar of dates on which people can sign up to bring a household a meal. For clergy, the Care Team Leader and front-office staff. It stays a draft: only in the app can the organiser record that the family has agreed, add the address and take it live. Returns the link to finish it there. Never put the reason for the meals in the title or note; both are public.",
     input: z.strictObject({
       title: z.string().min(1).max(120).describe('Who the meals are for, as the public page will say it after "Mitzvah Meals for": e.g. "the Cohen family".'),
       contactId: contactId.optional().describe("The household's Contact Id, when known. Never guess one."),
@@ -521,7 +521,7 @@ export const TOOLS: readonly Tool[] = [
     name: "volunteers_post_task",
     title: "Post a task to volunteers",
     description:
-      "Post a small ask that a volunteer with no account takes through a link: a visit, call, meal, ride, shiva minyan, errand or other. For clergy and the Mitzvah Corps lead. Everything you write is shown to volunteers (the place only after someone signs up), so never put the reason for care, a diagnosis or anything from a care record in it. Returns where to find and share the link in the app; no volunteer details are returned.",
+      "Post a small ask that a volunteer with no account takes through a link: a visit, call, meal, ride, shiva minyan, errand or other. For clergy and the Care Team Leader. Everything you write is shown to volunteers (the place only after someone signs up), so never put the reason for care, a diagnosis or anything from a care record in it. Returns where to find and share the link in the app; no volunteer details are returned.",
     input: z.strictObject({
       kind: z.enum(KINDS),
       forLabel: z.string().min(1).max(80).describe('Who it is for, as volunteers will read it: a first name or a short label, e.g. "Ruth" or "the Cohen family".'),
@@ -541,14 +541,14 @@ export const TOOLS: readonly Tool[] = [
   }),
   tool({
     name: "volunteers_refer",
-    title: "Refer a person to Mitzvah Corps",
+    title: "Refer a person to the Care Team",
     description:
-      "Tell the Mitzvah Corps coordinator that a person could use practical help: a call, meal, soup, visit, ride, something else, or \"ask\" when it is not clear what. For clergy only. Give contactId, or outsidePersonId for someone not in Salesforce; find the person first. Confirm the kind of help and the consent answer with the signed-in person before calling, unless they asked for exactly that. The coordinator reads every line you write. What she is told is the rabbi's to decide: pass on what the signed-in person asked you to say, in their words, and add nothing from a care record of your own accord. One open referral per person: a second is refused. Returns only that it was sent; withdrawing, and what the coordinator did, are in the app.",
+      "Tell the Care Team coordinator that a person could use practical help: a call, meal, soup, visit, ride, something else, or \"ask\" when it is not clear what. For clergy only. Give contactId, or outsidePersonId for someone not in Salesforce; find the person first. Confirm the kind of help and the consent answer with the signed-in person before calling, unless they asked for exactly that. The coordinator reads every line you write. What she is told is the rabbi's to decide: pass on what the signed-in person asked you to say, in their words, and add nothing from a care record of your own accord. One open referral per person: a second is refused. Returns only that it was sent; withdrawing, and what the coordinator did, are in the app.",
     input: z.strictObject({
       contactId: contactId.optional(),
       outsidePersonId: outsidePersonId.optional(),
       kind: z.enum(REFERRAL_KINDS).describe('What kind of help. "ask": not sure, the coordinator should ask the person.'),
-      consent: z.enum(REFERRAL_CONSENTS).describe('Whether the person has said yes to Mitzvah Corps. "yes": they have. "coordinator_asks": not asked yet, the coordinator should ask. "rabbi_asks": a rabbi will ask first, and the coordinator must not contact them yet. Never guess: ask the signed-in person.'),
+      consent: z.enum(REFERRAL_CONSENTS).describe('Whether the person has said yes to the Care Team. "yes": they have. "coordinator_asks": not asked yet, the coordinator should ask. "rabbi_asks": a rabbi will ask first, and the coordinator must not contact them yet. Never guess: ask the signed-in person.'),
       contactLine: z.string().max(200).optional().describe("The best way to reach them, in one line."),
       mayShareAddress: z.boolean().optional().describe("True only when the signed-in person says the address may be given to a volunteer. Defaults to false."),
       alreadyInvolved: z.string().max(200).optional().describe('Who is already involved, in one line, e.g. "a rabbi has called" or "family in town". No health details.'),

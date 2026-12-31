@@ -33,7 +33,7 @@ export function allDayIcs(e: { product: string; uidDomain: string; uid: string; 
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    `PRODID:-//Central Reform Congregation//${e.product}//EN`,
+    `PRODID:-//Temple Beth Israel//${e.product}//EN`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

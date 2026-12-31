@@ -19,7 +19,7 @@ import { soft } from "@/server/soft";
 import { holdersOf } from "@/components/holders";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Check your list · CRC Care", formatDetection: { telephone: false } };
+export const metadata = { title: "Check your list · Chesed", formatDetection: { telephone: false } };
 
 /** Your own list, one entry at a time. `after` is the place in the list already looked at: Skip moves it on, and so does deciding one. */
 export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ after?: string }> }) {

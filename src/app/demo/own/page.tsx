@@ -6,7 +6,7 @@ import { APP_NAME } from "@/lib/brand";
 import { isDemo } from "@/lib/demo";
 import { GUIDE_URL, OWN_PROMPT, PROJECT_NAME, REPO_URL } from "@/lib/make-it-yours";
 
-export const metadata = { title: "Make it your own · Beit Dugma Care" };
+export const metadata = { title: "Make it your own · Chesed — TBI Demo" };
 
 const NEED = [
   ["An assistant that can do the work", "Claude or ChatGPT. Claude Code or Cowork is best, because it can set things up itself instead of telling you what to click."],

@@ -25,7 +25,7 @@ export const HANDOVER_WORDS = {
   explain: "Give what they hold to someone else before they go. You can give it all to one person, or choose for each one.",
   items: "Care items",
   followUps: "Follow-ups",
-  leadSteps: "Mitzvah Corps steps",
+  leadSteps: "Care Team steps",
   giveAllTo: "Give all to",
   ownersOption: "Whoever holds each care item",
   restrictedNote: "Restricted items, if there are any, are handed over from the list below once they are deactivated.",

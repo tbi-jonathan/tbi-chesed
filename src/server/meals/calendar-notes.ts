@@ -1,6 +1,6 @@
 /**
  * Notes for the organiser's grid of dates: the Hebrew date, whether the day is
- * Shabbat or a holiday, and candle-lighting time in St. Louis on Fridays and
+ * Shabbat or a holiday, and candle-lighting time in Pomona on Fridays and
  * holiday eves. Holidays follow the one-day schedule a Reform congregation keeps
  * (the calendar of Israel: one day of Pesach, Shavuot and Sukkot at each end, not two).
  * Dates are marked, never blocked: every day can be offered.
@@ -21,7 +21,7 @@ export type CalendarNote = {
   candleLighting: string | null;
 };
 
-const ST_LOUIS = new Location(38.627, -90.1994, false, CONGREGATION_TZ, "St. Louis", "US");
+const POMONA = new Location(34.055, -117.750, false, CONGREGATION_TZ, "Pomona", "US");
 const TIMED = new Set(["Candle lighting", "Havdalah"]);
 const MAX_SPAN_DAYS = 400;
 
@@ -44,7 +44,7 @@ export function calendarNotes(dates: readonly string[]): CalendarNote[] {
   const sorted = [...valid].sort();
   const [start, end] = [local(sorted[0]), local(sorted.at(-1)!)];
   if ((end.getTime() - start.getTime()) / 86_400_000 > MAX_SPAN_DAYS) return [];
-  const events = HebrewCalendar.calendar({ start, end, location: ST_LOUIS, candlelighting: true, il: true, sedrot: false, omer: false, noRoshChodesh: true, noSpecialShabbat: true, noMinorFast: true });
+  const events = HebrewCalendar.calendar({ start, end, location: POMONA, candlelighting: true, il: true, sedrot: false, omer: false, noRoshChodesh: true, noSpecialShabbat: true, noMinorFast: true });
   const holidays = new Map<string, string>();
   const candles = new Map<string, string>();
   for (const event of events) {

@@ -18,7 +18,7 @@ export function FollowUpRow({ followUp: f, today, ownerName, canEdit = false, ho
       <p className={`mt-1 text-sm ${overdue ? "font-semibold text-alert" : "text-rubric"}`}>
         {dueLabel(today, f.dueDate)}
         {ownerName ? ` · ${ownerName}` : ""}
-        {f.forLead ? " · for Mitzvah Corps" : ""}
+        {f.forLead ? " · for the Care Team" : ""}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <FollowUpControls f={f} who={who} canEdit={canEdit} holders={holders} actorId={actorId} />
