@@ -86,7 +86,7 @@ export default async function DemoPage({
           <ShulMark size={72} title={`${CONGREGATION_NAME} logo`} />
           <div className="min-w-0">
             <p className="font-serif text-2xl font-bold leading-tight text-ink lg:text-3xl">
-              {CONGREGATION_NAME}
+              Temple Beth Israel - Demo
             </p>
             <p className="mt-1 text-sm text-rubric">{DEMO_TAGLINE}</p>
           </div>
