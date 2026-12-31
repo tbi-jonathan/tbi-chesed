@@ -59,7 +59,7 @@ describe("connector discovery", () => {
       authorization_servers: [`${ORIGIN}/api/auth`],
       scopes_supported: ["care", "offline_access"],
       bearer_methods_supported: ["header"],
-      resource_name: "CRC Care",
+      resource_name: "Chesed",
     });
   });
 

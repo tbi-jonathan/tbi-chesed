@@ -48,7 +48,7 @@ describe("the public page", () => {
     expect(pub).toMatchObject({
       title: "the Cohen family",
       note: "Thank you for helping",
-      congregation: "Central Reform Congregation",
+      congregation: "Temple Beth Israel",
       foodFor: "2 adults, 3 children",
       kashrut: "kosher_style",
       dietary: ["nut free"],

@@ -8,7 +8,7 @@ import { actorOrRedirect } from "@/server/auth/page-actor";
 import { getViewer } from "@/server/auth/session";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Bring in your list · CRC Care" };
+export const metadata = { title: "Bring in your list · Chesed" };
 
 /** Clergy and owner: bring in the people you are already caring for, in one sitting. */
 export default async function BringInPage() {

@@ -8,6 +8,10 @@ A project of Rabbi Daniel Bogard, built for the clergy of Central Reform Congreg
 - **Make it your own:** give [`docs/MAKE-IT-YOURS.md`](docs/MAKE-IT-YOURS.md) to your own Claude or ChatGPT. It is written for an assistant helping someone who is not a programmer.
 - **Share what you build:** see [`CONTRIBUTING.md`](CONTRIBUTING.md). A connection to ShulCloud or another membership system is the most useful thing anyone could add.
 
+## Temple Beth Israel customization
+
+Chesed uses Pacific Time and Pomona city coordinates for candle-lighting; volunteer-facing wording uses Care Team. The demo retains an invented congregation and must never receive real data. Email remains disabled until a verified congregational sender/reply address is explicitly configured in CARE_REPLY_TO. No host redirect is active. The legacy CRC spreadsheet importer is not adapted to TBI and must not be used for our membership data.
+
 ## What to know before you start
 
 - It was built for one congregation and is shared as it is. There is no setup wizard and no support.

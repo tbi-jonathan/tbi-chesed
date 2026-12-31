@@ -15,7 +15,7 @@ export const DEMO_COOKIE = "demo_persona";
 export const DEMO_PERSONAS = [
   { key: "rabbi", name: "Rabbi Miriam Adler", role: "owner", title: "Senior rabbi", blurb: "Everything: today's dates, the care list, the Inbox, the team, and her own restricted items." },
   { key: "rabbi2", name: "Rabbi Jonah Feld", role: "clergy", title: "Associate rabbi", blurb: "The same tools, his own care list. See what a colleague's restricted item looks like from outside." },
-  { key: "lead", name: "Ellen Brody", role: "lead", title: "Mitzvah Corps lead", blurb: "Volunteers, meals, the visiting list and what the rabbis referred. Never a diagnosis or a note." },
+  { key: "lead", name: "Ellen Brody", role: "lead", title: "Care Team Leader", blurb: "Volunteers, meals, the visiting list and what the rabbis referred. Never a diagnosis or a note." },
   { key: "office", name: "Sam Ortiz", role: "staff", title: "Front office", blurb: "Reports a need in ten seconds and sees that it was picked up. Nothing else." },
   { key: "director", name: "Dana Weiss", role: "senior_staff", title: "Executive director", blurb: "The numbers without the names: how much care is happening, never for whom." },
 ] as const;

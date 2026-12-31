@@ -323,18 +323,18 @@ describe("coverage and the calendar", () => {
     expect(coverageOf([], TODAY)).toEqual({ coveredThrough: null, openDates: 0, nextOpenDate: null });
   });
 
-  it("marks Shabbat and holidays and gives candle-lighting for St. Louis on Fridays and holiday eves", () => {
+  it("marks Shabbat and holidays and gives candle-lighting for Pomona on Fridays and holiday eves", () => {
     const notes = Object.fromEntries(calendarNotes(["2026-12-01", "2026-12-04", "2026-12-05", "2026-09-11", "2026-09-12", "2027-04-21", "2027-04-22", "not-a-date"]).map((n) => [n.date, n]));
     expect(Object.keys(notes)).toHaveLength(7);
     expect(notes["2026-12-01"]).toEqual({ date: "2026-12-01", hebrewDate: "כ״א כסלו", shabbat: false, holiday: null, candleLighting: null });
     expect(notes["2026-12-04"]).toMatchObject({ shabbat: false, holiday: "Chanukah" });
-    expect(notes["2026-12-04"].candleLighting).toMatch(/^4:2\d PM$/); // sunset in St. Louis that day is 4:39
+    expect(notes["2026-12-04"].candleLighting).toMatch(/^4:2\d PM$/); // early December candle-lighting in Pomona
     expect(notes["2026-12-05"]).toMatchObject({ shabbat: true, holiday: "Chanukah", candleLighting: null });
     expect(notes["2026-09-11"]).toMatchObject({ holiday: "Erev Rosh Hashana" });
-    expect(notes["2026-09-11"].candleLighting).toMatch(/^6:5\d PM$/);
+    expect(notes["2026-09-11"].candleLighting).toMatch(/^6:4\d PM$/);
     expect(notes["2026-09-12"]).toMatchObject({ shabbat: true, holiday: "Rosh Hashana", hebrewDate: "א׳ תשרי" });
     expect(notes["2027-04-21"]).toMatchObject({ holiday: "Erev Pesach" });
-    expect(notes["2027-04-21"].candleLighting).toMatch(/^7:2\d PM$/);
+    expect(notes["2027-04-21"].candleLighting).toMatch(/^7:[01]\d PM$/);
     expect(notes["2027-04-22"]).toMatchObject({ holiday: "Pesach", shabbat: false });
     // One day of yom tov, as a Reform congregation keeps: the diaspora's second days are not marked.
     const one = Object.fromEntries(calendarNotes(["2026-10-02", "2026-10-03", "2026-10-04", "2027-06-11", "2027-06-12", "2026-09-13"]).map((n) => [n.date, n]));
@@ -343,7 +343,7 @@ describe("coverage and the calendar", () => {
     expect(one["2027-06-11"]).toMatchObject({ holiday: "Shavuot" });
     expect(one["2027-06-12"]).toMatchObject({ holiday: null, shabbat: true });
     expect(one["2026-09-13"]).toMatchObject({ holiday: "Rosh Hashana" }); // two days everywhere
-    expect(one["2026-10-02"].candleLighting).toMatch(/^6:2\d PM$/); // a Friday, and the eve of the holiday
+    expect(one["2026-10-02"].candleLighting).toMatch(/^6:1\d PM$/); // a Friday, and the eve of the holiday
     expect(calendarNotes([])).toEqual([]);
     expect(calendarNotes(["2020-01-01", "2026-01-01"])).toEqual([]);
   });

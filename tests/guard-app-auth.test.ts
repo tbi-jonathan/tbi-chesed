@@ -28,7 +28,7 @@ const PUBLIC_PREFIX = "m/";
 const TELL_PREFIX = "tell/";
 /** Volunteer tasks' public side: no account, each entry point keyed by a secret link (src/server/volunteers). Held to the same opposite rule. */
 const VOLUNTEER_PREFIX = "v/";
-/** The Mitzvah Corps sign-up and its "stop asking me" link: no account either, held to the same opposite rule. */
+/** The Care Team sign-up and its "stop asking me" link: no account either, held to the same opposite rule. */
 const JOIN_PREFIX = "join/";
 const PUBLIC_PREFIXES = [PUBLIC_PREFIX, TELL_PREFIX, VOLUNTEER_PREFIX, JOIN_PREFIX];
 const inPublicPrefix = (r: string) => PUBLIC_PREFIXES.some((p) => r.startsWith(p));
@@ -191,9 +191,9 @@ describe("guard: every app entry point checks the viewer", () => {
     expect(src).toMatch(/await handleDailyRequest\(\{ authorization: request\.headers\.get\("authorization"\), secret: process\.env\.CRON_SECRET/);
     expect(src).not.toMatch(/getViewer|cookies\(|getSession|getAuth/);
     expect(files(APP).map(rel).filter((r) => r.startsWith("api/cron/"))).toEqual([CRON_ROUTE]);
-    // The schedule calls it once a day, early morning in St. Louis.
+    // The schedule calls it once a day, early morning in Pacific Time.
     const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as { schedules?: Record<string, { path?: string; schedule?: string; timezone?: string }>; crons?: unknown };
-    expect(Object.values(vercel.schedules ?? {})).toEqual([{ schedule: "0 6 * * *", timezone: "America/Chicago", path: "/api/cron/daily", requestMethod: "POST" }]);
+    expect(Object.values(vercel.schedules ?? {})).toEqual([{ schedule: "0 6 * * *", timezone: "America/Los_Angeles", path: "/api/cron/daily", requestMethod: "POST" }]);
     expect(vercel.crons).toBeUndefined();
   });
 });

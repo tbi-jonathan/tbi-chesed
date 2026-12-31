@@ -7,7 +7,7 @@ import { actorOrRedirect } from "@/server/auth/page-actor";
 import { getViewer } from "@/server/auth/session";
 import { chicagoToday } from "@/server/lifecycle/window";
 
-export const metadata = { title: "Today · CRC Care" };
+export const metadata = { title: "Today · Chesed" };
 export const dynamic = "force-dynamic";
 
 export default async function TodayPage() {

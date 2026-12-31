@@ -209,12 +209,12 @@ describe("getOccasions", () => {
     Account: [{ Id: ACC1, Wedding_Date__c: "1990-11-29", ...household() }],
   };
 
-  it("splits today from the rest of the week in Chicago time and caches per day", async () => {
+  it("splits today from the rest of the week in Pacific Time and caches per day", async () => {
     const db = await testDb();
     const actor = await addActor(db, "rabbi@crc.test", "owner");
     const sf = fakeSf(data);
-    // 10pm in Chicago on Nov 23 (already Nov 24 in UTC).
-    const now = new Date("2026-11-24T04:00:00Z");
+    // 10pm Pacific Time on Nov 23 (already Nov 24 in UTC).
+    const now = new Date("2026-11-24T06:00:00Z");
     const view = await getOccasions({ db, sf: () => sf.client, now }, actor);
     expect(view.today).toBe("2026-11-23");
     expect(view.weekEnd).toBe("2026-11-29");
@@ -226,13 +226,13 @@ describe("getOccasions", () => {
     const firstRun = sf.queries.length;
     expect(firstRun).toBeGreaterThan(0);
 
-    // Same Chicago day: served from the day cache, no Salesforce reads.
-    await getOccasions({ db, sf: () => sf.client, now: new Date("2026-11-24T05:30:00Z") }, actor);
+    // Same Pacific day: served from the day cache, no Salesforce reads.
+    await getOccasions({ db, sf: () => sf.client, now: new Date("2026-11-24T07:30:00Z") }, actor);
     expect(sf.queries.length).toBe(firstRun);
     expect((await db.select().from(sfDayCache)).every((r) => r.day === "2026-11-23")).toBe(true);
 
-    // Next Chicago day (just after midnight CST = 06:00Z): fresh reads.
-    const next = await getOccasions({ db, sf: () => sf.client, now: new Date("2026-11-24T06:01:00Z") }, actor);
+    // Next Pacific day (just after midnight PST = 08:00Z): fresh reads.
+    const next = await getOccasions({ db, sf: () => sf.client, now: new Date("2026-11-24T08:01:00Z") }, actor);
     expect(next.today).toBe("2026-11-24");
     expect(sf.queries.length).toBeGreaterThan(firstRun);
     expect(next.todays).toEqual([]);
@@ -242,7 +242,7 @@ describe("getOccasions", () => {
     const db = await testDb();
     const actor = await addActor(db, "rabbi@crc.test", "owner");
     const failing: SalesforceClient = { query: async () => Promise.reject(new Error("down")) };
-    await expect(getOccasions({ db, sf: () => failing, now: new Date("2026-11-24T04:00:00Z") }, actor)).rejects.toThrow("down");
+    await expect(getOccasions({ db, sf: () => failing, now: new Date("2026-11-24T06:00:00Z") }, actor)).rejects.toThrow("down");
     expect(await db.select().from(sfDayCache)).toEqual([]);
   });
 

@@ -8,7 +8,7 @@ import { loadVisibleCareItemAccess } from "@/server/care/care-items";
 import { getDb } from "@/server/db/client";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Add a name · CRC Care" };
+export const metadata = { title: "Add a name · Chesed" };
 
 type Params = { careItem?: string; name?: string; contact?: string; outside?: string };
 

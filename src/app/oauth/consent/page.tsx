@@ -8,14 +8,14 @@ import { describeConsentRequest } from "@/server/mcp/consent";
 import { decideConnectionAction } from "./actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Connect Claude · CRC Care" };
+export const metadata = { title: "Connect Claude · Chesed" };
 
 /** The consent step of the Claude connector: shown to the signed-in person, who allows or denies. */
 export default async function ConsentPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const actor = actorOrRedirect(await getViewer());
   const request = await describeConsentRequest(getDb(), authEnv().secret, await searchParams);
   return (
-    <PlainPage title="Connect Claude to CRC Care">
+    <PlainPage title="Connect Claude to Chesed">
       {request ? (
         <>
           <div className={`${cardClass} [overflow-wrap:anywhere]`}>

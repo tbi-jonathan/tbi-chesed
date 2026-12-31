@@ -11,7 +11,7 @@ import { getVolunteerSheet } from "@/server/volunteers/organiser";
 import { appOriginOrNull } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Flyer · CRC Care" };
+export const metadata = { title: "Flyer · Chesed" };
 
 /** A page to print for a shiva sheet: the title, a plain invitation and the link. No dates beyond the sheet's own page, never a place. */
 export default async function ShivaSheetFlyerPage({ params }: { params: Promise<{ id: string }> }) {

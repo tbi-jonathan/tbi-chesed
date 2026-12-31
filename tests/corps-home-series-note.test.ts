@@ -37,7 +37,7 @@ const vol = (over: Record<string, unknown> = {}) => ({ firstName: "Sam", lastNam
 // 2 December 2026 is a Wednesday.
 const series = (over: Record<string, unknown> = {}) => createVolunteerSeries(db, t.lead, { ...taskInput({ date: "2026-12-02" }), every: 1, weekdays: [3], count: 4, ...over }, NOW);
 
-describe("the clergy note for Mitzvah Corps", () => {
+describe("the clergy note for the Care Team", () => {
   it("owner and clergy who fully see the item set it; nobody else can, and a lead cannot even see the item", async () => {
     const i = await item();
     for (const a of [t.clergy, t.owner]) expect((await setCorpsNote(db, a, i.id, NOTE)).corpsNote).toBe(NOTE);

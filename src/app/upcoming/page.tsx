@@ -26,7 +26,7 @@ import { getSalesforce } from "@/server/salesforce";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Upcoming · CRC Care" };
+export const metadata = { title: "Upcoming · Chesed" };
 
 async function load(actor: Actor, days: UpcomingWindow) {
   const db = getDb();

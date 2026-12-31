@@ -66,7 +66,7 @@ async function answer(request: Request): Promise<Response> {
   }
   // A good token whose person was deactivated or taken off the allowlist: refused outright. Not a 401,
   // which would send the client to refresh or sign in again for an answer that cannot change.
-  if (viewer.kind === "not-authorised") return refuse(403, "This account no longer has access to CRC Care.");
+  if (viewer.kind === "not-authorised") return refuse(403, "This account no longer has access to Chesed.");
 
   const raw = await readCapped(request, MAX_BODY_BYTES);
   if (raw === null) return refuse(413, "Request too large");

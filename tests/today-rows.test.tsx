@@ -82,7 +82,7 @@ describe("cards", () => {
 
   it("placeholders and the congregation's own account are not shown as people", () => {
     expect(cleanLabel("(unnamed)")).toBeNull();
-    expect(cleanLabel("Central Reform Congregation")).toBeNull();
+    expect(cleanLabel("Temple Beth Israel")).toBeNull();
     expect(cleanLabel("DECEASED")).toBeNull();
     expect(cleanLabel(" Ruth Cohen ")).toBe("Ruth Cohen");
   });
@@ -219,10 +219,10 @@ describe("occasion cards", () => {
   });
 
   it("a shloshim row never shows a placeholder or the congregation as the contact", () => {
-    const row = occ({ type: "shloshim", subjectId: Y1, personName: "(unnamed)", contactId: null, contactName: null, contactFirstName: null, household: "Central Reform Congregation", relationship: "the deceased's household", mobile: null, deathDate: "2026-11-10", date: "2026-12-10" });
+    const row = occ({ type: "shloshim", subjectId: Y1, personName: "(unnamed)", contactId: null, contactName: null, contactFirstName: null, household: "Temple Beth Israel", relationship: "the deceased's household", mobile: null, deathDate: "2026-11-10", date: "2026-12-10" });
     const { container } = render(list([row]));
     expect(container.textContent).not.toContain("(");
-    expect(container.textContent).not.toContain("Central Reform Congregation");
+    expect(container.textContent).not.toContain("Temple Beth Israel");
     expect(screen.getByRole("heading", { level: 4 }).textContent).toBe("Shloshim");
   });
 

@@ -35,7 +35,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { appOriginOrNull, logFailure, soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Settings · CRC Care" };
+export const metadata = { title: "Settings · Chesed" };
 
 const TYPE_LABEL = { yahrzeit: "Yahrzeit", shloshim: "Shloshim", birthday: "Birthday", anniversary: "Anniversary" } as const;
 const PLACEHOLDER_HELP: Record<(typeof DRAFT_PLACEHOLDERS)[number], string> = {

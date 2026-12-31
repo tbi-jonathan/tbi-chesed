@@ -12,7 +12,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Visiting list · CRC Care" };
+export const metadata = { title: "Visiting list · Chesed" };
 
 /** The volunteer visiting list: owner, clergy and the lead. Anyone else is shown a page that does not exist. */
 export default async function VisitingPage() {

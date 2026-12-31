@@ -85,9 +85,9 @@ beforeEach(async () => {
 describe("the public join page", () => {
   it("is a plain public page, not indexed, with the consent line and the honeypot, and the same thanks for a new person and a repeat", async () => {
     const out = await html(JoinPage());
-    expect(out).toContain("Join Mitzvah Corps");
+    expect(out).toContain("Join the Care Team");
     expect(out).toContain('name="website"');
-    expect(out).toContain("Mitzvah Corps coordinators and clergy will see this and may contact you about ways to help.");
+    expect(out).toContain("Care Team coordinators and clergy will see this and may contact you about ways to help.");
     expect(out).not.toMatch(/<nav|Sign out|<script[^>]+src=/);
     expect(joinMetadata).toMatchObject({ robots: { index: false, follow: false }, referrer: "no-referrer" });
     const first = await joinAction({ status: "idle" }, formOf(JOIN_STAMP_SCOPE));
@@ -155,7 +155,7 @@ describe("the roster screen and the lead's nav", () => {
       const out = await html(RosterPage({ searchParams: p({}) }));
       expect(out).toContain('data-testid="imported-mark"');
       expect(out).toContain("Imported, not yet asked");
-      expect(out).toContain("CRC Care sends them no email until this is turned on.");
+      expect(out).toContain("Chesed sends them no email until this is turned on.");
       expect(out).toContain("On the old sheet: MC Volunteers, Volunteer Form Responses");
       expect(out).toContain("meal for Ploni Almoni 3/22");
       expect(out).toContain("From the old spreadsheet");
@@ -295,6 +295,6 @@ describe("posting from a step that carries the clergy's note", () => {
     const [step] = await listLeadSteps(db, t.lead, NOW);
     const out = await html(NewVolunteerTaskPage({ searchParams: p({ step: step.id }) }));
     expect(out).toContain("Meals on Tuesday and Thursday.");
-    expect(out).toContain("Started from the clergy&#x27;s note for Mitzvah Corps. Volunteers will see whatever is in this box.".replace("&#x27;", "&rsquo;").replace("&rsquo;", "’"));
+    expect(out).toContain("Started from the clergy&#x27;s note for the Care Team. Volunteers will see whatever is in this box.".replace("&#x27;", "&rsquo;").replace("&rsquo;", "’"));
   });
 });

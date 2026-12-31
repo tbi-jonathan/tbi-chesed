@@ -50,7 +50,7 @@ import { signUpAction } from "@/app/m/actions";
 import { claimAction, claimEveryTimeAction } from "@/app/v/actions";
 
 const ORIGIN = "https://care.example.test";
-const ON = { RESEND_API_KEY: "re_test_key", CARE_EMAIL: "on" };
+const ON = { RESEND_API_KEY: "re_test_key", CARE_REPLY_TO: "care@example.test", CARE_EMAIL: "on" };
 type Sent = { url: string; init: RequestInit & { headers: Record<string, string> }; body: { from: string; to: string[]; subject: string; text: string; reply_to: string } };
 
 let db: Db;
@@ -62,7 +62,7 @@ const fakeFetch = (status = 200) =>
     return new Response("{}", { status });
   }) as unknown as typeof fetch;
 const deps = (over: Record<string, unknown> = {}) => ({ fetch: fakeFetch(), now: NOW, env: ON, ...over });
-const msg = (over: Record<string, unknown> = {}) => ({ to: "dana@example.test", subject: "Hello", text: "Body\n\nCentral Reform Congregation", kind: "test", ref: "r1", ...over });
+const msg = (over: Record<string, unknown> = {}) => ({ to: "dana@example.test", subject: "Hello", text: "Body\n\nTemple Beth Israel", kind: "test", ref: "r1", ...over });
 
 beforeEach(async () => {
   vi.stubEnv("BETTER_AUTH_SECRET", "test-secret-for-email");
@@ -85,14 +85,16 @@ afterEach(() => {
 
 describe("whether email is on", () => {
   it("is off outside production unless CARE_EMAIL=on, and never on with CARE_EMAIL=off or without the key", () => {
-    const key = { RESEND_API_KEY: "re_x" };
+    const key = { RESEND_API_KEY: "re_x", CARE_REPLY_TO: "care@example.test" };
     expect(emailStatus({ ...key }).configured).toBe(false);
     expect(emailStatus({ ...key, VERCEL_ENV: "preview" }).configured).toBe(false);
     expect(emailStatus({ ...key, VERCEL_ENV: "production" }).configured).toBe(true);
     expect(emailStatus({ ...key, CARE_EMAIL: "on" }).configured).toBe(true);
+    expect(emailStatus({ RESEND_API_KEY: "re_x", CARE_EMAIL: "on" }).configured).toBe(false);
+    expect(emailStatus({ ...key, CARE_EMAIL: "on", CARE_REPLY_TO: "not an email" }).configured).toBe(false);
     expect(emailStatus({ ...key, VERCEL_ENV: "production", CARE_EMAIL: "off" }).configured).toBe(false);
-    expect(emailStatus({ VERCEL_ENV: "production" })).toEqual({ configured: false, missing: ["RESEND_API_KEY"] });
-    expect(emailStatus({ CARE_EMAIL: "on" }).missing).toEqual(["RESEND_API_KEY"]);
+    expect(emailStatus({ VERCEL_ENV: "production" })).toEqual({ configured: false, missing: ["RESEND_API_KEY", "CARE_REPLY_TO"] });
+    expect(emailStatus({ CARE_EMAIL: "on" }).missing).toEqual(["RESEND_API_KEY", "CARE_REPLY_TO"]);
   });
 });
 
@@ -111,9 +113,9 @@ describe("the sender", () => {
     expect(sent[0].url).toBe("https://api.resend.com/emails");
     expect(sent[0].init.method).toBe("POST");
     expect(sent[0].init.headers.Authorization).toBe("Bearer re_test_key");
-    expect(sent[0].body).toEqual({ from: "Central Reform Congregation <care@centralreform.org>", to: ["dana@example.test"], subject: "Hello", text: "Body\n\nCentral Reform Congregation", reply_to: "care@centralreform.org" });
-    expect(await sendEmail(db, msg({ ref: "r2" }), deps({ env: { ...ON, CARE_REPLY_TO: "office@centralreform.org" } }))).toBe("sent");
-    expect(sent[1].body.reply_to).toBe("office@centralreform.org");
+    expect(sent[0].body).toEqual({ from: "Temple Beth Israel <care@example.test>", to: ["dana@example.test"], subject: "Hello", text: "Body\n\nTemple Beth Israel", reply_to: "care@example.test" });
+    expect(await sendEmail(db, msg({ ref: "r2" }), deps({ env: { ...ON, CARE_REPLY_TO: "office@example.test" } }))).toBe("sent");
+    expect(sent[1].body.reply_to).toBe("office@example.test");
     expect(Object.keys(sent[0].body)).not.toContain("html");
   });
 
@@ -189,17 +191,17 @@ describe("the words", () => {
       volunteerSignupMail({ date: "2026-12-05", pageUrl: `${ORIGIN}/v/c/tok`, repeating: false }),
       volunteerSignupMail({ date: "2026-12-05", pageUrl: `${ORIGIN}/v/c/tok`, repeating: true }),
       joinMail({ stopUrl: `${ORIGIN}/join/stop/tok` }),
-      askMail({ askText: "Can you help? Central Reform Congregation has a small request.", stopUrl: `${ORIGIN}/join/stop/s/x.y` }),
+      askMail({ askText: "Can you help? Temple Beth Israel has a small request.", stopUrl: `${ORIGIN}/join/stop/s/x.y` }),
       reminderMail({ what: "meal", date: "2026-12-03" }),
       reminderMail({ what: "help", date: "2026-12-03" }),
     ];
     for (const m of mails) {
-      expect(m.text.endsWith("\n\nCentral Reform Congregation")).toBe(true);
+      expect(m.text.endsWith("\n\nTemple Beth Israel")).toBe(true);
       expect(m.text).not.toMatch(/<[a-z]|&nbsp;/i);
       expect(m.subject).not.toMatch(/[\r\n]/);
     }
-    expect(mails.map((m) => m.subject)).toEqual(["CRC Care this morning", "Thank you for bringing a meal", "Thank you for helping", "Thank you for helping", "Welcome to Mitzvah Corps", "Can you help?", "Tomorrow: your meal", "Tomorrow: you're helping"]);
-    expect(mails[1].text).toBe(`Thank you for signing up to bring a meal on Thursday, December 3.\n\nThe address, the family's notes and a way to change or cancel are on your own page:\n${ORIGIN}/m/s/tok\n\nPlease keep this email: that link is the only way back to your page.\n\nCentral Reform Congregation`);
+    expect(mails.map((m) => m.subject)).toEqual(["Chesed this morning", "Thank you for bringing a meal", "Thank you for helping", "Thank you for helping", "Welcome to the Care Team", "Can you help?", "Tomorrow: your meal", "Tomorrow: you're helping"]);
+    expect(mails[1].text).toBe(`Thank you for signing up to bring a meal on Thursday, December 3.\n\nThe address, the family's notes and a way to change or cancel are on your own page:\n${ORIGIN}/m/s/tok\n\nPlease keep this email: that link is the only way back to your page.\n\nTemple Beth Israel`);
     expect(mails[2].text).toContain("to help on Saturday, December 5.");
     expect(mails[3].text).toContain("to help starting Saturday, December 5.");
     expect(mails[6].text).toContain("to bring a meal tomorrow, Thursday, December 3.");
@@ -257,7 +259,7 @@ describe("asking the roster by email", () => {
       expect(s.body.subject).toBe("Can you help?");
       expect(s.body.text).toContain(`${ORIGIN}/v/${task.publicToken}`);
       expect(s.body.text).toContain("To stop these emails: ");
-      expect(s.body.text.endsWith("Central Reform Congregation")).toBe(true);
+      expect(s.body.text.endsWith("Temple Beth Israel")).toBe(true);
     }
     const avi = sent.find((s) => s.body.to[0] === "avi@example.test")!;
     expect(avi.body.text).toContain(`${ORIGIN}${signedStopPath(a.id)}`);
@@ -401,8 +403,8 @@ describe("the morning summary by email", () => {
     expect(tally.sent).toBe(2);
     expect(sent.map((s) => s.body.to[0]).sort()).toEqual(["clergy@example.test", "owner@example.test"]);
     for (const s of sent) {
-      expect(s.body.subject).toBe("CRC Care this morning");
-      expect(s.body.text).toContain(`Open CRC Care: ${ORIGIN}/`);
+      expect(s.body.subject).toBe("Chesed this morning");
+      expect(s.body.text).toContain(`Open Chesed: ${ORIGIN}/`);
       expect(words([s.body.subject, s.body.text])).not.toMatch(/Ruth|Cohen|frightened|diagnosis/i);
     }
     // Run again the same day: nobody is emailed twice.
@@ -424,6 +426,7 @@ describe("the sign-ups that send a thank-you", () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"], now: NOW });
     vi.stubEnv("RESEND_API_KEY", "re_test_key");
+    vi.stubEnv("CARE_REPLY_TO", "care@example.test");
     vi.stubEnv("CARE_EMAIL", "on");
     vi.stubGlobal(
       "fetch",
@@ -490,13 +493,13 @@ describe("the sign-ups that send a thank-you", () => {
     expect((await db.select().from(volunteerClaims)).length).toBeGreaterThan(1);
   });
 
-  it("the Mitzvah Corps form emails a new member their own stop link, and nobody else", async () => {
+  it("the Care Team form emails a new member their own stop link, and nobody else", async () => {
     const send = (contact: string) => joinAction({ status: "idle" }, form({ stamp: stamp(JOIN_STAMP_SCOPE), firstName: "Rina", lastName: "Stein", contact, canDo: "visits", availability: "Mornings", consent: "on", website: "" }));
     expect(await send("Rina@Example.test")).toEqual({ status: "sent" });
     await afterTheResponse();
     expect(sent).toHaveLength(1);
     expect(sent[0].body.to).toEqual(["rina@example.test"]);
-    expect(sent[0].body.subject).toBe("Welcome to Mitzvah Corps");
+    expect(sent[0].body.subject).toBe("Welcome to the Care Team");
     const link = sent[0].body.text.match(/https:\/\/\S+\/join\/stop\/(\S+)/);
     expect(link).not.toBeNull();
     // The emailed token is the member's real one: it opens the stop page; only its hash is stored.

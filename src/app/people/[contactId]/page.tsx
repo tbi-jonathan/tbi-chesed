@@ -51,11 +51,11 @@ export async function generateMetadata({ params }: { params: Promise<{ contactId
   try {
     const actor = actorOrRedirect(await getViewer());
     const page = await loadPage(actor, (await params).contactId);
-    if (page.name) return { title: `${page.name} · CRC Care` };
+    if (page.name) return { title: `${page.name} · Chesed` };
   } catch {
     // Not found, redirect, signed out or unavailable: the generic title.
   }
-  return { title: "Person · CRC Care" };
+  return { title: "Person · Chesed" };
 }
 
 export default async function PersonPageRoute({ params, searchParams }: { params: Promise<{ contactId: string }>; searchParams: Promise<{ action?: string }> }) {

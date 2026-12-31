@@ -10,7 +10,7 @@ import { findBoardLink } from "@/server/volunteers/organiser";
 import { appOriginOrNull } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Flyer · CRC Care" };
+export const metadata = { title: "Flyer · Chesed" };
 
 /** A page to print for the poster's board link: one QR code to every open task. Nothing about any task. */
 export default async function VolunteerBoardFlyerPage() {

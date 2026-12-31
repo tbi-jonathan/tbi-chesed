@@ -8,11 +8,11 @@ import { Sheet } from "./sheet";
 import { btnLaptopNatural, btnPrimary, btnQuiet, cardClass, inputClass, labelClass, nameClass } from "./ui";
 
 /**
- * A Mitzvah Corps lead's own steps: whom it is for, what to arrange, and when. Nothing of
+ * A Care Team Leader's own steps: whom it is for, what to arrange, and when. Nothing of
  * the care behind it is here, by design. Done opens a sheet for a one-line outcome the
  * clergy will read (optional).
  */
-export function LeadSteps({ steps, today, canComplete = true }: { steps: LeadStep[]; today: string; /** Only a Mitzvah Corps lead marks a step done from here; clergy and the owner work these steps from the care item. */ canComplete?: boolean }) {
+export function LeadSteps({ steps, today, canComplete = true }: { steps: LeadStep[]; today: string; /** Only a Care Team Leader marks a step done from here; clergy and the owner work these steps from the care item. */ canComplete?: boolean }) {
   const open = steps.filter((s) => !s.done);
   const done = steps.filter((s) => s.done);
   return (

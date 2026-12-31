@@ -86,13 +86,13 @@ describe("the public task page", () => {
     await claimed(v.publicToken!);
     const out = await taskPage(v.publicToken!);
     expect(out).toContain("Visit for Ruth");
-    expect(out).toContain("Central Reform Congregation");
+    expect(out).toContain("Temple Beth Israel");
     expect(out).toContain("Sit with Ruth for an hour");
     expect(out).toContain("2 to 4 pm");
     for (const leak of [PLACE, "Elm", CONTACT_LINE, "314", "Sam", "Katz", "example.test", v.id, t.lead.id, t.lead.email]) expect(out, leak).not.toContain(leak);
     // The page and its link preview are the same line whatever the task.
     expect(words(taskMetadata)).not.toMatch(/Ruth|Elm|Visit/);
-    expect(taskMetadata).toMatchObject({ title: "Can you help? · Central Reform Congregation", robots: { index: false, follow: false }, referrer: "no-referrer", openGraph: { title: "Can you help? · Central Reform Congregation" } });
+    expect(taskMetadata).toMatchObject({ title: "Can you help? · Temple Beth Israel", robots: { index: false, follow: false }, referrer: "no-referrer", openGraph: { title: "Can you help? · Temple Beth Israel" } });
     // No app shell, no navigation, no third-party script.
     expect(out).not.toMatch(/<nav|Volunteers<|Sign out|<script[^>]+src=/);
   });

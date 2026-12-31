@@ -69,7 +69,7 @@ export function resourceMetadata(origin: string) {
     authorization_servers: [oauthIssuer(origin)],
     scopes_supported: [...OAUTH_SCOPES],
     bearer_methods_supported: ["header"],
-    resource_name: "CRC Care",
+    resource_name: "Chesed",
   };
 }
 

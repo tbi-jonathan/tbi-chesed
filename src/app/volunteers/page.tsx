@@ -19,7 +19,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { appOriginOrNull, soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Volunteers · CRC Care" };
+export const metadata = { title: "Volunteers · Chesed" };
 
 const origin = () => appOriginOrNull() ?? "";
 
@@ -132,7 +132,7 @@ export default async function VolunteersPage() {
         </>
       ) : null}
       <Section title="One link for all your open tasks">
-        <p className="mt-2 text-base">A single page listing your open tasks, to send to the Mitzvah Corps list or a group text. It shows only what each task is for, when, and the places left.</p>
+        <p className="mt-2 text-base">A single page listing your open tasks, to send to the Care Team list or a group text. It shows only what each task is for, when, and the places left.</p>
         <div className="mt-3">
           {boardUrl ? (
             <div className="flex flex-col gap-3">

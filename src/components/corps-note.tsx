@@ -6,7 +6,7 @@ import { Sheet } from "./sheet";
 import { btnLaptopNatural, btnPrimary, btnQuiet, inputClass, labelClass } from "./ui";
 
 /**
- * The "For Mitzvah Corps" line on a care item: a short, logistics-only note the lead sees on their own steps for this
+ * The "For the Care Team" line on a care item: a short, logistics-only note the lead sees on their own steps for this
  * person. Offered only on an item that is not restricted: a restricted item has no such line, so nothing is drawn.
  */
 export function CorpsNote({ item, who }: { item: CareItem; who: string }) {
@@ -18,7 +18,7 @@ export function CorpsNote({ item, who }: { item: CareItem; who: string }) {
           <span className="font-semibold">{CORPS_NOTE_LABEL}:</span> {item.corpsNote}
         </p>
       ) : null}
-      <Sheet label={item.corpsNote ? "Change the Mitzvah Corps note" : "Add a note for Mitzvah Corps"} ariaLabel={`${CORPS_NOTE_LABEL} note for ${who}`} title={`${CORPS_NOTE_LABEL}: ${who}`} triggerClassName={btnQuiet}>
+      <Sheet label={item.corpsNote ? "Change the Care Team note" : "Add a note for the Care Team"} ariaLabel={`${CORPS_NOTE_LABEL} note for ${who}`} title={`${CORPS_NOTE_LABEL}: ${who}`} triggerClassName={btnQuiet}>
         <ActionForm action={setCorpsNoteAction} className="flex flex-col gap-4">
           <input type="hidden" name="careItemId" value={item.id} />
           <div>

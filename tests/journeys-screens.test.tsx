@@ -95,7 +95,7 @@ describe("starting a journey from the screens", () => {
   });
 });
 
-describe("Mitzvah Corps lead screens", () => {
+describe("Care Team Leader screens", () => {
   it("the Report page lists a lead's own steps, nothing of the care, and Done takes a one-line outcome", async () => {
     const item = await createCareItem(db, t.clergy, { sfContactId: CONTACT, displayName: "Ruth Cohen", category: "bereavement", summary: "Lost her husband to cancer" });
     await startJourney(db, t.clergy, item.id, { templateKey: "bereavement_year", anchorDate: "2026-11-24" }, new Date("2026-11-24T18:00:00Z"));

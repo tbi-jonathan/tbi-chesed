@@ -9,7 +9,7 @@ import { btnPrimary, btnQuiet, checkRow, noticeClass } from "@/components/ui";
 type Mode = PushMode | "checking" | "on";
 
 /** The three steps iPhone needs before it can show notifications at all. */
-const IOS_STEPS = ["Tap the Share button at the bottom of Safari.", "Tap Add to Home Screen, then Add.", "Open CRC Care from its new icon on your Home Screen, and come back to this page."];
+const IOS_STEPS = ["Tap the Share button at the bottom of Safari.", "Tap Add to Home Screen, then Add.", "Open Chesed from its new icon on your Home Screen, and come back to this page."];
 
 const registration = () => navigator.serviceWorker.getRegistration("/");
 
@@ -107,7 +107,7 @@ export function DeviceControl({ publicKey }: { publicKey: string }) {
       {mode === "unsupported" ? <p className={noticeClass}>This browser cannot show notifications. Try Chrome, Edge, Firefox or Safari on a recent phone or computer.</p> : null}
       {mode === "ios_install" ? (
         <div className="w-full rounded-md border border-rule bg-surface p-4" data-testid="ios-steps">
-          <p className="text-base font-semibold">On iPhone, add CRC Care to your Home Screen first</p>
+          <p className="text-base font-semibold">On iPhone, add Chesed to your Home Screen first</p>
           <p className="mt-1 text-sm text-rubric">Apple only allows notifications for apps on the Home Screen. Three steps, once:</p>
           <ol className="mt-2 list-decimal ps-5 text-base">
             {IOS_STEPS.map((step) => (

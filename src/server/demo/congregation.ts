@@ -42,7 +42,7 @@ export type DemoYahrzeit = {
   observers: { household: number; contact: number; relationship: string }[];
 };
 
-export const CITY = { city: "Riverton", state: "MO", postalCode: "63100" };
+export const CITY = { city: "Riverton", state: "CA", postalCode: "91700" };
 
 export const HOUSEHOLDS: DemoHousehold[] = [
   { n: 1, surname: "Rosen", formal: "Harold and Judith Rosen", informal: "Harold and Judith", street: "41 Elm Court", primary: 2, wedding: { inDays: 4, years: 48 } },

@@ -96,7 +96,7 @@ describe("the shared conformance list, both eras", () => {
       expect(resultOf(await legacy(t.clergy, "initialize", { protocolVersion: v, capabilities: {}, clientInfo: { name: "x", version: "0" } }))).toMatchObject({ protocolVersion: v });
     }
     const unknown = await legacy(t.clergy, "initialize", { protocolVersion: "2030-01-01", capabilities: {}, clientInfo: { name: "x", version: "0" } });
-    expect(resultOf(unknown)).toEqual({ protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "crc-care", title: "CRC Care", version: "1.0.0" }, instructions: INSTRUCTIONS });
+    expect(resultOf(unknown)).toEqual({ protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "crc-care", title: "Chesed", version: "1.0.0" }, instructions: INSTRUCTIONS });
     // With a 2026 header, or even a _meta claim, initialize is still answered as the legacy handshake, exactly as before.
     const withHeader = await legacy(t.clergy, "initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "x", version: "0" } }, { "mcp-protocol-version": MODERN });
     expect(withHeader.status).toBe(200);

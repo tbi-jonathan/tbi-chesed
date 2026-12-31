@@ -12,7 +12,7 @@ import { getVolunteerTask } from "@/server/volunteers/organiser";
 import { appOriginOrNull } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Flyer · CRC Care" };
+export const metadata = { title: "Flyer · Chesed" };
 
 /** A page to print for one task: what is needed and when, as the public page shows it before a claim. Never the place or the contact line. */
 export default async function VolunteerTaskFlyerPage({ params }: { params: Promise<{ id: string }> }) {

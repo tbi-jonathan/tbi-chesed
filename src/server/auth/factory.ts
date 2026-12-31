@@ -56,7 +56,7 @@ function connectorProvider(resource: string) {
     // Loopback redirect URIs (Claude Code, Claude Desktop) register as native clients.
     clientRegistrationDefaultApplicationType: "infer",
     // The one resource tokens are issued for; every registered client is linked to it.
-    resources: [{ identifier: resource, name: "CRC Care connector", allowedScopes: [...OAUTH_SCOPES] }],
+    resources: [{ identifier: resource, name: "Chesed connector", allowedScopes: [...OAUTH_SCOPES] }],
     clientRegistrationDefaultResources: [resource],
     // Resources are fixed in code: the plugin's resource admin endpoints refuse everyone
     // (they are also outside OAUTH_ENDPOINTS, so they answer 404 before this is asked).
@@ -135,7 +135,7 @@ export function createAuth(db: Db, config: AuthConfig) {
   }
 
   return betterAuth({
-    appName: "CRC Care",
+    appName: "Chesed",
     baseURL: config.origin,
     secret: config.secret,
     trustedOrigins: [config.origin],

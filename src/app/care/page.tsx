@@ -16,7 +16,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { logFailure } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Care list · CRC Care" };
+export const metadata = { title: "Care list · Chesed" };
 
 
 const filterLabel = `${rubric} mb-1.5`;

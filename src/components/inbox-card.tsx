@@ -179,8 +179,8 @@ export function InboxCard({ entry, today, actorId, holders, journeyChoices = [] 
           <p className="mt-2 text-sm text-rubric">Everything above is as the sender typed it. Nothing has been checked against our records.</p>
           {p.practical ? (
             <div className="mt-2 flex flex-wrap items-center gap-2" data-testid="inbox-practical">
-              {p.leadVisible ? <span className={tagQuiet}>Mitzvah Corps can see this</span> : <span className={tagQuiet}>Practical help asked: clergy only</span>}
-              {p.leadVisible && p.takenByName ? <span className={tagQuiet}>Taken by {p.takenByName} (Mitzvah Corps)</span> : null}
+              {p.leadVisible ? <span className={tagQuiet}>The Care Team can see this</span> : <span className={tagQuiet}>Practical help asked: clergy only</span>}
+              {p.leadVisible && p.takenByName ? <span className={tagQuiet}>Taken by {p.takenByName} (Care Team)</span> : null}
               {p.leadVisible ? (
                 <ActionButton action={keepToClergyAction} fields={{ proposalId: p.id }} label="Keep this to clergy" className={btnQuiet} showOk={false} />
               ) : null}

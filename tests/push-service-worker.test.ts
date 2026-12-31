@@ -67,7 +67,7 @@ describe("the service worker's own copy of the sentences", () => {
     for (const payload of [null, undefined, {}, { kind: "__proto__" }, { kind: "constructor" }, { kind: "toString" }, { kind: 7 }, { kind: "pastoral", body: "Ruth Cohen" }]) {
       const shown = sw.noticeFor(payload);
       expect(shown.title).toBe(NOTICE_TITLE);
-      expect(shown.body).toBe("There is something new in CRC Care.");
+      expect(shown.body).toBe("There is something new in Chesed.");
     }
     // A count that is not a whole number shows as 0, never as the text it was.
     expect(sw.noticeFor({ kind: "new_inbox", count: "Ruth Cohen" }).body).toBe("0 new in your Inbox.");
@@ -91,11 +91,11 @@ describe("the service worker's own copy of the sentences", () => {
     const w = loadWorker();
     await run(w.handlers.push, { data: { json: () => ({ kind: "volunteer_asks", count: 3, path: "/volunteers", title: "Ruth Cohen", body: "free words" }) } });
     expect(w.shown).toHaveLength(1);
-    expect(w.shown[0].title).toBe("CRC Care");
+    expect(w.shown[0].title).toBe("Chesed");
     expect(w.shown[0].options).toMatchObject({ body: "3 asks still need someone.", tag: "volunteer", data: { path: "/volunteers" } });
     // A payload that cannot be read still shows the plain fallback (a phone that gets a silent push can revoke the subscription).
     await run(w.handlers.push, { data: { json: () => { throw new SyntaxError("bad"); } } });
-    expect(w.shown[1].options.body).toBe("There is something new in CRC Care.");
+    expect(w.shown[1].options.body).toBe("There is something new in Chesed.");
     expect(w.shown[1].options.data.path).toBe("/");
     // A foreign path in the payload is dropped before it is ever stored on the notification.
     await run(w.handlers.push, { data: { json: () => ({ kind: "assigned", path: "https://evil.example/x" }) } });

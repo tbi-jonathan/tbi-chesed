@@ -28,7 +28,7 @@ import { meta, NOW } from "./support/meals";
 import { SHEET_HEADER, sampleSheet, sheetRow } from "./support/roster-sheet";
 
 const ORIGIN = "https://care.example.test";
-const ON = { RESEND_API_KEY: "re_test_key", CARE_EMAIL: "on" };
+const ON = { RESEND_API_KEY: "re_test_key", CARE_REPLY_TO: "care@example.test", CARE_EMAIL: "on" };
 type Sent = { to: string; text: string; headers?: Record<string, string> };
 let db: Db;
 let t: Awaited<ReturnType<typeof team>> & Awaited<ReturnType<typeof reporters>>;
@@ -306,7 +306,7 @@ describe("an imported member and email, while held", () => {
     expect(sent).toEqual([]);
     for (const kind of ["meal_signup", "volunteer_signup", "reminder_meal", "reminder_help", "morning_summary"]) expect(await mail("rina.stein@example.test", kind)).toBe("sent");
     // Held people get no intro: that comes only after the owner turns their email on.
-    expect(sent.every((s) => !s.text.includes("Mitzvah Corps now asks"))).toBe(true);
+    expect(sent.every((s) => !s.text.includes("Care Team now asks"))).toBe(true);
   });
 
   it("welcome: using the join form with their contact sends no welcome and changes nothing but a flag", async () => {
@@ -323,6 +323,7 @@ describe("an imported member and email, while held", () => {
     const task = await createVolunteerTask(db, t.lead, { kind: "visit", forLabel: "Ruth", needed: "Sit with Ruth", date: "2026-12-03" }, NOW);
     expect((await claimTask(db, task.publicToken, { firstName: "Gil", lastName: "Paz", contact: "gil@example.test", note: null, mayAskAgain: false }, meta(), NOW)).ok).toBe(true);
     vi.stubEnv("RESEND_API_KEY", "re_test_key");
+    vi.stubEnv("CARE_REPLY_TO", "care@example.test");
     vi.stubEnv("CARE_EMAIL", "on");
     vi.stubGlobal("fetch", fakeFetch());
     const at = new Date("2026-12-02T12:00:00Z");
@@ -382,19 +383,19 @@ describe("the owner's switch: email on for everyone imported", () => {
     await releaseImportedEmails(db, t.owner, (await countReleasable(db, t.owner)).token, NOW);
     const rina = await byFirst("Rina");
     expect(await mail("rina.stein@example.test", "meal_signup", "a")).toBe("sent");
-    expect(sent[0].text.startsWith("Central Reform Congregation's Mitzvah Corps now asks for help through this app, CRC Care")).toBe(true);
+    expect(sent[0].text.startsWith("Temple Beth Israel's Care Team now asks for help through this app, Chesed")).toBe(true);
     expect(sent[0].text).toContain(`${ORIGIN}/join/stop/s/${rina.id}.`);
     expect(sent[0].headers?.["List-Unsubscribe"]).toContain(`/join/stop/s/${rina.id}.`);
     expect(await byFirst("Rina")).toMatchObject({ introPending: false });
     expect(await mail("rina.stein@example.test", "roster_ask", "b")).toBe("sent");
-    expect(sent[1].text).not.toContain("Mitzvah Corps now asks");
+    expect(sent[1].text).not.toContain("Care Team now asks");
   });
 
   it("two emails at the same moment: only one carries the intro; one that fails gives it back", async () => {
     await apply();
     await releaseImportedEmails(db, t.owner, (await countReleasable(db, t.owner)).token, NOW);
     expect(await Promise.all([mail("gil@example.test", "roster_ask", "x"), mail("gil@example.test", "volunteer_signup", "y")])).toEqual(["sent", "sent"]);
-    expect(sent.filter((m) => m.text.includes("Mitzvah Corps now asks"))).toHaveLength(1);
+    expect(sent.filter((m) => m.text.includes("Care Team now asks"))).toHaveLength(1);
     const failing = vi.fn(async () => new Response("{}", { status: 500 })) as unknown as typeof fetch;
     expect(await sendEmail(db, { to: "dov@example.test", subject: "Hi", text: "Hello.", kind: "roster_ask", ref: "f" }, { fetch: failing, now: NOW, env: ON })).toBe("failed");
     expect(await byFirst("Dov")).toMatchObject({ introPending: true });

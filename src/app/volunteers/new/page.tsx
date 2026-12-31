@@ -13,7 +13,7 @@ import { getSalesforce } from "@/server/salesforce";
 import { chicagoToday } from "@/server/lifecycle/window";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Post a task · CRC Care" };
+export const metadata = { title: "Post a task · Chesed" };
 
 /** The kind a step's title most likely means; the poster changes it if not. */
 function kindOf(title: string): KindKey {
@@ -32,7 +32,7 @@ function kindOf(title: string): KindKey {
 }
 
 /**
- * Post a task. Two ways in with something filled: a lead's "for Mitzvah Corps" step (`step`: the kind its title
+ * Post a task. Two ways in with something filled: a lead's "for the Care Team" step (`step`: the kind its title
  * suggests and its date, nothing public) and a care item (`careItem`: linked, never shown
  * to volunteers). Nothing else of either is copied.
  */
@@ -79,7 +79,7 @@ export default async function NewVolunteerTaskPage({ searchParams }: { searchPar
       {problem ? <p className={`${noticeClass} mb-5`}>That step or person could not be found, so nothing is filled in. You can still post a task below.</p> : null}
       {fromNote ? (
         <p className="mb-5 text-base" data-testid="from-note">
-          Started from the clergy&rsquo;s note for Mitzvah Corps. Volunteers will see whatever is in this box.
+          Started from the clergy&rsquo;s note for the Care Team. Volunteers will see whatever is in this box.
         </p>
       ) : null}
       {careName ? <p className="mb-5 text-sm text-rubric">Linked to {careName}&rsquo;s care item, so the clergy who see it see this task there. Volunteers never see the link.</p> : null}

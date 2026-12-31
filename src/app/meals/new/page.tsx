@@ -13,7 +13,7 @@ import { gridData } from "@/server/meals/grid-data";
 import { getSalesforce } from "@/server/salesforce";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Start a page · CRC Care" };
+export const metadata = { title: "Start a page · Chesed" };
 
 type Params = { careItem?: string; outside?: string; contact?: string };
 

@@ -20,7 +20,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { appOriginOrNull, logFailure } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Shiva sheet · CRC Care" };
+export const metadata = { title: "Shiva sheet · Chesed" };
 
 const origin = () => appOriginOrNull() ?? "";
 

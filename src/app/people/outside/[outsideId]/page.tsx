@@ -27,7 +27,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { logFailure } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Person · CRC Care" };
+export const metadata: Metadata = { title: "Person · Chesed" };
 
 /**
  * Someone cared for who is not in Salesforce. The same care, follow-up and contact actions as

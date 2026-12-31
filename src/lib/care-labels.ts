@@ -27,7 +27,7 @@ export const ROLE_OPTIONS = [
   { role: "clergy", label: "Clergy", help: "sees every care record that is not restricted, and the dates" },
   { role: "caregiver", label: "Caregiver", help: "sees only the care items given to them" },
   { role: "staff", label: "Staff", help: "reports a need, adds a member to a rabbi's care list or a name to the Mi Sheberach list, and sees neither list" },
-  { role: "lead", label: "Mitzvah Corps lead", help: "runs volunteer tasks, Mitzvah Meals, the roster and the visiting list; adds people as staff do; never sees clergy notes" },
+  { role: "lead", label: "Care Team Leader", help: "runs volunteer tasks, Mitzvah Meals, the roster and the visiting list; adds people as staff do; never sees clergy notes" },
   { role: "senior_staff", label: "Senior staff", help: "reports a need and sees the numbers, without names" },
 ] as const;
 

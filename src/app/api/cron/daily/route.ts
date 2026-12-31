@@ -16,7 +16,7 @@ function origin(): string | null {
 
 /**
  * The single daily job, called by Vercel's scheduler (vercel.json "schedules", about
- * 6:00 America/Chicago) with the CRON_SECRET bearer, and by nothing else: no cookie,
+ * 6:00 America/Los_Angeles) with the CRON_SECRET bearer, and by nothing else: no cookie,
  * no viewer. It never runs from the build. See src/server/daily.
  */
 async function daily(request: Request): Promise<Response> {

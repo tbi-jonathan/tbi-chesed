@@ -30,9 +30,9 @@ vi.mock("web-push", () => ({ default: { sendNotification: vi.fn() } }));
 const sendNotification = vi.mocked(webpush.sendNotification);
 
 const OWNERS: ReadonlySet<string> = new Set(["owner@example.test"]);
-const T0 = NOW; // 12:00 in St. Louis, Tuesday 1 December 2026
-const NIGHT = new Date("2026-12-02T04:00:00Z"); // 10 pm
-const JOB = new Date("2026-12-02T12:00:00Z"); // 6 am, when the daily job runs
+const T0 = new Date("2026-12-01T20:00:00Z"); // noon Pacific, Tuesday 1 December 2026
+const NIGHT = new Date("2026-12-02T06:00:00Z"); // 10 pm
+const JOB = new Date("2026-12-02T14:00:00Z"); // 6 am, when the daily job runs
 const MIN = 60_000;
 const HOUR = 3_600_000;
 const at = (base: Date, minutes: number) => new Date(base.getTime() + minutes * MIN);
@@ -446,7 +446,7 @@ describe("volunteer places (coordinators)", () => {
     expect(await noticeReferral(db, waiting.id, T0, OWNERS)).toBe(1);
     expect(recipients()).toEqual(ids(t.lead));
     expect(sentTo(t.lead).map((c) => c.payload)).toEqual([{ kind: "practical_request", path: "/volunteers" }]);
-    expect(renderBody(sentTo(t.lead)[0].payload)).toBe("Someone asked Mitzvah Corps for help.");
+    expect(renderBody(sentTo(t.lead)[0].payload)).toBe("Someone asked the Care Team for help.");
     expect(JSON.stringify(calls())).not.toMatch(/Ruth|Cohen|mobile|Side door/);
     expect(await noticeReferral(db, waiting.id, at(T0, 45), OWNERS)).toBe(0);
     await withdrawReferral(db, t.clergy, waiting.id, T0);
@@ -723,9 +723,9 @@ describe("urgent notices are capped, so nobody can make a phone buzz without end
     expect(await flushHeld(db, JOB, OWNERS)).toEqual({ stale: 0, sent: 0, waiting: 1 });
     const open = await createCareItem(db, t.clergy2, { sfContactId: CONTACT, sfAccountId: ACCOUNT, displayName: "Ruth Cohen", category: "illness" });
     // Still quiet at 9: nothing. After 10: the held notice, then this one.
-    expect(await noticeAssigned(db, { toUserId: t.clergy.id, byUserId: t.clergy2.id, careItemId: open.id }, new Date("2026-12-02T15:00:00Z"), OWNERS)).toBe(false);
+    expect(await noticeAssigned(db, { toUserId: t.clergy.id, byUserId: t.clergy2.id, careItemId: open.id }, new Date("2026-12-02T17:00:00Z"), OWNERS)).toBe(false);
     const another = await createCareItem(db, t.clergy2, { sfContactId: CONTACT, sfAccountId: ACCOUNT, displayName: "Ruth Cohen", category: "illness" });
-    expect(await noticeAssigned(db, { toUserId: t.clergy.id, byUserId: t.clergy2.id, careItemId: another.id }, new Date("2026-12-02T16:30:00Z"), OWNERS)).toBe(true);
+    expect(await noticeAssigned(db, { toUserId: t.clergy.id, byUserId: t.clergy2.id, careItemId: another.id }, new Date("2026-12-02T18:30:00Z"), OWNERS)).toBe(true);
     expect(kinds()).toEqual(["assigned", "assigned"]); // what was held (the 9 am attempt outranks the older new-Inbox count), then this one
     expect(await db.select().from(notificationHeld)).toEqual([]);
   });

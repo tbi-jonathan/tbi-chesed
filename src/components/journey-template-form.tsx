@@ -59,7 +59,7 @@ function StepFields({ step, prefix, rules, leadSteps, legend, removable }: { ste
           </label>
           <select id={`${prefix}-who`} name={`${prefix}_who`} defaultValue={step?.who ?? "clergy"} className={inputClass}>
             <option value="clergy">The clergy holding the care</option>
-            <option value="lead">The Mitzvah Corps lead</option>
+            <option value="lead">The Care Team Leader</option>
           </select>
         </div>
       ) : (

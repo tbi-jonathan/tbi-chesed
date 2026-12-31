@@ -27,7 +27,7 @@ export function isMemorial(type: OccasionType): boolean {
   return MEMORIAL.has(type);
 }
 
-const OWN_NAMES = new Set(["central reform congregation", "crc", "deceased"]);
+const OWN_NAMES = new Set(["temple beth israel", "tbi", "congregation beit dugma", "beit dugma", "deceased"]);
 
 /**
  * A name or household safe to show. Placeholders ("(unnamed)"), the catch-all

@@ -163,7 +163,7 @@ describe("the public task link", () => {
     await claim(task.publicToken!);
     const pub = await getPublicTask(db, task.publicToken, NOW);
     expect(Object.keys(pub!).sort()).toEqual(["congregation", "date", "everyTimeDates", "forLabel", "kind", "needed", "past", "peopleNeeded", "placesLeft", "taken", "timeWindow"]);
-    expect(pub).toMatchObject({ congregation: "Central Reform Congregation", kind: "visit", forLabel: "Ruth", date: "2026-12-05", timeWindow: "2 to 4 pm", peopleNeeded: 1, taken: 1, placesLeft: 0, past: false });
+    expect(pub).toMatchObject({ congregation: "Temple Beth Israel", kind: "visit", forLabel: "Ruth", date: "2026-12-05", timeWindow: "2 to 4 pm", peopleNeeded: 1, taken: 1, placesLeft: 0, past: false });
     const text = JSON.stringify(pub);
     for (const leak of [PLACE, "Elm", CONTACT_LINE, "314", "Sam", "Katz", "example.test", "Happy to help", item.id, task.id, task.publicToken!, t.clergy.id, SECRET, "illness", "Cohen"]) expect(text, leak).not.toContain(leak);
   });

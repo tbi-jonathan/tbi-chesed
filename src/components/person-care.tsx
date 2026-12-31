@@ -82,7 +82,7 @@ function FollowUpLine({ f, view, actor, holders, boxed = false }: { f: FollowUp;
       <p className={`text-sm ${f.dueDate < view.today ? "font-semibold text-alert" : "text-rubric"}`}>
         {dueLabel(view.today, f.dueDate)}
         {ownerName ? ` · ${ownerName}` : ""}
-        {f.forLead ? " · for Mitzvah Corps" : ""}
+        {f.forLead ? " · for the Care Team" : ""}
       </p>
       <div className="mt-2 flex flex-wrap items-start gap-2">
         <FollowUpControls f={f} who={view.name} canEdit={isClergyLevel(actor)} holders={holders} actorId={actor.id} />

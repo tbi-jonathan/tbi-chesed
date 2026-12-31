@@ -16,7 +16,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Reports · CRC Care" };
+export const metadata = { title: "Reports · Chesed" };
 
 const show = (c: Cell) => (c === null ? REPORT_WORDS.small : String(c));
 const th = "px-3 py-2 text-left text-sm font-semibold";

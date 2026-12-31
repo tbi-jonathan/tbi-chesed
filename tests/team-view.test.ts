@@ -96,7 +96,7 @@ describe("team view: own restricted work", () => {
 });
 
 describe("team view: what needs someone", () => {
-  it("lists items held by someone who left, unassigned and Mitzvah Corps steps, a waiting Inbox, untaken tasks and open meal nights, each linking to the thing", async () => {
+  it("lists items held by someone who left, unassigned and Care Team steps, a waiting Inbox, untaken tasks and open meal nights, each linking to the thing", async () => {
     const [gone] = await db.insert(users).values({ email: "gone@example.test", name: "Gone", role: "clergy", active: false }).returning();
     const item = await createCareItem(db, t.clergy, { sfContactId: CONTACT, displayName: "Ruth Cohen", category: "illness" });
     await db.update(careItems).set({ ownerUserId: gone.id }).where(eq(careItems.id, item.id));
@@ -117,7 +117,7 @@ describe("team view: what needs someone", () => {
     const o = await getTeamOverview(db, t.clergy, NOW);
     expect(o.noOwner.map((r) => r.href)).toEqual([`/people/${CONTACT}`]);
     expect(o.unassignedFollowUps).toHaveLength(2);
-    expect(o.unassignedFollowUps.find((r) => r.forLead)?.detail).toContain("Mitzvah Corps");
+    expect(o.unassignedFollowUps.find((r) => r.forLead)?.detail).toContain("Care Team");
     expect(o.inboxWaiting).toHaveLength(1);
     expect(o.inboxWaiting[0].href).toBe("/inbox");
     expect(o.volunteerTasks).toHaveLength(1);

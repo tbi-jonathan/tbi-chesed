@@ -6,12 +6,13 @@
  * Caps: 6 emails per recipient per day, 300 per hour and 1500 per day in all. The same (kind, ref, recipient) is sent
  * once: a second send answers "duplicate". A send that fails is forgotten, so a later run may try again.
  *
- * Held: a Mitzvah Corps member brought in from the old spreadsheet and not yet asked (emails_held) gets no mail the
+ * Held: a Care Team member brought in from the old spreadsheet and not yet asked (emails_held) gets no mail the
  * roster starts (an ask, a welcome, anything new) until the owner turns it on: it answers "held" and nothing is logged.
  * What they asked for themselves by signing up (a confirmation, a day-before reminder) still goes. After the owner turns
  * it on, their first email carries a sentence saying what this is and their stop link. See ./roster-gate.ts.
  */
 import { eq, lt } from "drizzle-orm";
+import { CONGREGATION_NAME } from "@/lib/brand";
 import { importedIntro } from "@/lib/email-wording";
 import { safeEmails } from "@/lib/ask-links";
 import { runAfterResponse } from "@/server/after";
@@ -25,8 +26,6 @@ import { claimIntro, giveBackIntro, rosterGate } from "./roster-gate";
 
 export { ACCOUNT_KINDS, SELF_REQUESTED_KINDS } from "./roster-gate";
 
-export const FROM = "Central Reform Congregation <care@centralreform.org>";
-export const DEFAULT_REPLY_TO = "care@centralreform.org";
 export const EMAIL_LIMITS = { perRecipientPerDay: 6, perHour: 300, perDay: 1500, publicPerHour: 120, publicPerDay: 400 } as const;
 /** Kinds an anonymous person can trigger. They also count against a lower shared cap, so a flood of them cannot use up the budget staff email needs. */
 export const PUBLIC_KINDS: readonly string[] = ["meal_signup", "volunteer_signup", "join_welcome"];
@@ -76,6 +75,8 @@ export async function sendEmail(db: Db, message: EmailMessage, deps: EmailDeps =
     const extra = safeHeaders(message.headers);
     if (!extra) return "failed";
     if (!emailStatus(env).configured) return "not_configured";
+    const replyTo = strictAddress(env.CARE_REPLY_TO?.trim());
+    if (!replyTo) return "not_configured";
     const gate = await rosterGate(db, to, message.kind);
     if (gate.held) return "held";
     // An intro is never sent without its stop link: no address for the app, no email.
@@ -102,11 +103,11 @@ export async function sendEmail(db: Db, message: EmailMessage, deps: EmailDeps =
       text = `${importedIntro(stopUrl)}\n\n${text}`;
       extra["List-Unsubscribe"] ??= `<${stopUrl}>`;
     }
-    const replyTo = strictAddress(env.CARE_REPLY_TO?.trim()) ?? DEFAULT_REPLY_TO;
+    const from = `${CONGREGATION_NAME} <${replyTo}>`;
     const response = await (deps.fetch ?? fetch)("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY!.trim()}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [to], subject: oneLine(message.subject), text, reply_to: replyTo, ...(extra["List-Unsubscribe"] ? { headers: extra } : {}) }),
+      body: JSON.stringify({ from, to: [to], subject: oneLine(message.subject), text, reply_to: replyTo, ...(extra["List-Unsubscribe"] ? { headers: extra } : {}) }),
       signal: AbortSignal.timeout(deps.timeoutMs ?? TIMEOUT_MS),
     });
     if (!response.ok) {

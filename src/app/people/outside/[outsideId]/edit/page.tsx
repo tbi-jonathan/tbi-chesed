@@ -17,7 +17,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { logFailure } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Edit details · CRC Care" };
+export const metadata: Metadata = { title: "Edit details · Chesed" };
 
 /** Edit a person who is not in Salesforce: name, phone, email, address and the short note. Saved changes are audited (ids only). */
 export default async function EditOutsidePersonPage({ params }: { params: Promise<{ outsideId: string }> }) {

@@ -15,7 +15,7 @@ import { LoadNotice } from "@/components/load-notice";
 import { soft } from "@/server/soft";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "In hospital now · CRC Care" };
+export const metadata = { title: "In hospital now · Chesed" };
 
 export default async function VisitsPage() {
   const actor = actorOrRedirect(await getViewer());
